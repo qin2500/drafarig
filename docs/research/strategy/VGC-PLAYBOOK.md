@@ -53,6 +53,14 @@ read this before any VGC work. Details and evidence live in the files it links; 
 8. **Error-check new teams before trusting results**: run a few engine-vs-engine games and look at `errors`. League-wide
    self-play exposed Struggle-targeting and Ally Switch (`|swap|`) bugs that ZhuZi teams never hit.
 9. **Treat differences under ~3 points as ties**; single-team results at n = 120 are ±8. Report paired 95% intervals.
+10. **Check whether the AI ever clicks the tech** before trusting a six built around it (2026-11-13: the engine never used
+    Sinistcha's Imprison until a script forced it). A scripted move for us needs the opponent's best scripted reply too
+    (hit / force out the user, delay the setup), reported as a range, not the one-sided number.
+11. **Closed sheets + Bo3: hidden tech surprises in game 1 only.** For games 2–3, re-sim with his previews refit to what
+    we revealed. A forced-lead result is a scenario, not a win rate: never headline it against an unforced baseline.
+12. **Change one thing per A/B arm** (move set vs play policy are separate arms), check legality first (item clause: two
+    Life Orbs), and re-run the opponent's counter-set search against a new six before comparing it to the six his sets
+    were tuned against.
 
 ## 4. The simulator (`tools/sim/`, dev only, never shipped)
 
