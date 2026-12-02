@@ -183,6 +183,10 @@ z01 197/400 = 49.3% (44.4–54.1%); TR teams set TR (persona tr 98.9%, calc 83.5
   (with the new items). Old pre-repin M-C results will not replay bit-for-bit (December balance changes now apply). Usage caches (`usage-...regmc.json`) are data and unchanged.
 - Checked without battles: full M-D validates Heatran-Mega, Latios-Mega, Porygon-Z with Choice Specs (only "bring 6" size error
   on single-mon probes); default (regmc) rejects Heatranite, Latiosite and Choice Specs; Rock Slide in the champions mod is acc 95, 20% flinch.
-- KNOWN GAP: the AI and engine player take species, abilities, base stats, move BP/accuracy and legality from the app's
-  `data/mechanics.json` (projected from the old pin), not from Showdown. It lacks 85 new species/formes (Heatran, Mega
-  Heatran, Latios/Latias + Megas, Porygon-Z, ...) and has Rock Slide at 90. Showdown itself (the actual battle) is correct.
+- Rock Slide (checked 2026-12-02): battles run on Showdown (95%, 20% flinch). Both AIs read move accuracy and secondaries
+  from Showdown's dex via `moveOf` (rockslide 95 / 20% flinch; Screech, Metal Sound, Steel Wing, Frost Breath 100), so the
+  heuristic's hit odds are current (the engine's mean dice treat any chance of 50% or more as a hit, at 90 or 95 alike). Neither AI plans around Rock Slide's flinch: the heuristic models only Fake Out flinch, and the engine's
+  mean dice resolve any chance under 50% to "no". That was equally true at 30%; game outcomes still include real flinches.
+- KNOWN GAP: species, abilities, base stats, move base power and legality for damage come from the app's `data/mechanics.json`
+  (projected from the old pin). It lacks the new M-D species (Heatran, the Latis, Porygon-Z, ...; none are on league rosters,
+  and their stones are banned) and still lists Rock Slide at 90, which the AI does not use for accuracy.
