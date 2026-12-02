@@ -3,15 +3,16 @@
 // request per second with an identifying User-Agent, newest first, then walking back in time; resumable (state.json) and
 // incremental (re-running picks up new uploads and continues the walk back). Only rated games at or above --min-rating
 // have their logs downloaded. Stored under tools/sim/results/replays/ (gitignored), one JSON line per replay.
-//   node tools/sim/replays/fetch.mjs [--formats gen9championsvgc2026regmc,gen9championsvgc2026regmcbo3] [--min-rating 1300]
+//   node tools/sim/replays/fetch.mjs [--formats <FORMAT>,<FORMAT>bo3 (default: tools/sim/format.mjs)] [--min-rating 1300]
 //     [--max 0 (no limit)] [--delay 1000]
 import { existsSync, mkdirSync, readFileSync, writeFileSync, appendFileSync } from 'node:fs';
+import { FORMAT } from '../format.mjs';
 
 const ROOT = new URL('../../../', import.meta.url).pathname;
 const DIR = `${ROOT}tools/sim/results/replays/`;
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(`--${k}`); return i < 0 ? d : args[i + 1]; };
-const FORMATS = opt('formats', 'gen9championsvgc2026regmc,gen9championsvgc2026regmcbo3').split(',');
+const FORMATS = opt('formats', `${FORMAT},${FORMAT}bo3`).split(',');
 const MIN = Number(opt('min-rating', 1300)), MAX = Number(opt('max', 0)), DELAY = Number(opt('delay', 1000));
 const UA = 'drafarig-research/1.0 (personal VGC study tool; low-rate; one request per second)';
 mkdirSync(DIR, { recursive: true });

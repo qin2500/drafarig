@@ -3,7 +3,7 @@
 # tools/sim/vendor/pokemon-showdown (gitignored) and build its simulator. Never shipped: the Worker build and the served
 # routes don't include tools/sim.
 set -e
-PS_COMMIT=d601443456c795f77c6e4f2b5b459167f2b10a3c
+PS_COMMIT=fa76963dc18f29769c412915476caec2864aff5a
 DIR="$(cd "$(dirname "$0")" && pwd)/vendor/pokemon-showdown"
 if [ ! -d "$DIR/.git" ]; then
   mkdir -p "$DIR"

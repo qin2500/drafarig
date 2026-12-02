@@ -10,7 +10,8 @@ const require = createRequire(import.meta.url);
 const PS = new URL('./vendor/pokemon-showdown/dist/sim/', import.meta.url).pathname;
 const { BattleStream, getPlayerStreams, Teams, TeamValidator, Dex, Battle } = require(`${PS}index.js`);
 const { RandomPlayerAI } = require(`${PS}tools/random-player-ai.js`);
-export const FORMAT = 'gen9championsvgc2026regmc';
+import { FORMAT } from './format.mjs';
+export { FORMAT };
 
 const us = anthonyTeam(), them = zhuziTeams()[0].text;
 console.log('ZhuZi team (generated A):\n' + them + '\n');

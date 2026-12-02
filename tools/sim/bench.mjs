@@ -6,7 +6,7 @@ import { cpus } from 'node:os';
 
 const require = createRequire(import.meta.url);
 const PS = new URL('./vendor/pokemon-showdown/dist/sim/', import.meta.url).pathname;
-const FORMAT = 'gen9championsvgc2026regmc';
+import { FORMAT } from './format.mjs';
 
 async function game(sim, p1team, p2team, seed) {
   const { BattleStream, getPlayerStreams, RandomPlayerAI } = sim;

@@ -173,3 +173,16 @@ Reception use (chilly persona), win rate by persona.
 Tests: `tools/sim/test/fixes2.test.mjs` (5); 32/32 sim tests pass. Validation (machine load average ~60 from other work,
 so the s/game numbers are inflated): vs random 390/400 = 97.5% (95.5–98.6%); mirrors a01 280/600 = 46.7% (42.7–50.7%),
 z01 197/400 = 49.3% (44.4–54.1%); TR teams set TR (persona tr 98.9%, calc 83.5%, calc vs fast z24 87.0%).
+
+## Repin to Reg M-D (2026-12-02, Champions v1.3.0)
+- Pin moved from `d601443` (2026-10-21) to `fa76963dc18f29769c412915476caec2864aff5a` (Showdown master 2026-12-02: v1.3.0
+  data and M-D formats 273d6e767, balance d5a4a8f1e, ability changes a3f2e8ad3, M-C item bans 0be6e147c, Greninja-Bond Mega
+  0f3a6311e, Tatsugiri Commander targeting fa76963dc). `sh tools/sim/setup.sh` rebuilds.
+- Default format is `gen9championsvgc2026regmc` on this pin (league rules: M-D mechanics incl. December balance, M-D items banned; Anthony 2026-12-02), defined once in `tools/sim/format.mjs` (re-exported by `ai/data.mjs`
+  and `spike.mjs`; imported by bench, general-teams, replays/fetch). `SIM_FORMAT=gen9championsvgc2026regmd` opts in to full M-D
+  (with the new items). Old pre-repin M-C results will not replay bit-for-bit (December balance changes now apply). Usage caches (`usage-...regmc.json`) are data and unchanged.
+- Checked without battles: full M-D validates Heatran-Mega, Latios-Mega, Porygon-Z with Choice Specs (only "bring 6" size error
+  on single-mon probes); default (regmc) rejects Heatranite, Latiosite and Choice Specs; Rock Slide in the champions mod is acc 95, 20% flinch.
+- KNOWN GAP: the AI and engine player take species, abilities, base stats, move BP/accuracy and legality from the app's
+  `data/mechanics.json` (projected from the old pin), not from Showdown. It lacks 85 new species/formes (Heatran, Mega
+  Heatran, Latios/Latias + Megas, Porygon-Z, ...) and has Rock Slide at 90. Showdown itself (the actual battle) is correct.

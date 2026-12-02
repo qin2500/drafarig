@@ -6,11 +6,11 @@
 // each night while the held-out benchmark pool (its own seed range) never changes.
 //   node tools/sim/general-teams.mjs --out tools/sim/candidates/general/train-3 --n 64 --seed 3000
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { DEX, PS, toID } from './ai/data.mjs';
+import { DEX, PS, FORMAT, toID } from './ai/data.mjs';
 
 const root = new URL('../../', import.meta.url);
 const usage = JSON.parse(readFileSync(new URL('data/cache/usage-gen9championsvgc2026regmc.json', root), 'utf8')).species;
-const validator = PS.TeamValidator.get('gen9championsvgc2026regmc');
+const validator = PS.TeamValidator.get(FORMAT);
 
 /** sampler seeded per call: mulberry32 */
 const rng = (seed) => { let s = seed >>> 0; return () => { s = (s + 0x6d2b79f5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };

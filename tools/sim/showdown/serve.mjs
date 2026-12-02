@@ -6,7 +6,7 @@
 //
 // Options: --port 8000, --cands tools/sim/candidates/hex2.json, --theirs <comma ids> (the sixes the engine may play),
 //          --name Engine.
-// Rules: Reg M-C, closed team sheets (Open Team Sheets removed), best of 3. The engine starts each series from a guess of
+// Rules: league rules, M-D mechanics without M-D items (tools/sim/format.mjs), closed team sheets (Open Team Sheets removed), best of 3. The engine starts each series from a guess of
 // your sets (your earlier weeks' sets, else ladder usage) and learns what each game shows, as a person would.
 // Every game is saved to tools/sim/results/play/<you>-<time>/game-N.json: the full battle log, both sides' inputs,
 // your real six, the engine's belief of it, and the engine's per-decision notes.
@@ -100,7 +100,7 @@ const send = (s) => ws.send(s);
 const pm = (user, msg) => send(`|/pm ${user}, ${msg}`);
 const stamp = () => new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
 const HELP = [
-  `I play ${CAND.opponent.coach}'s modelled sixes with the strongest engine we have. Reg M-C, closed sheets, best of 3.`,
+  `I play ${CAND.opponent.coach}'s modelled sixes with the strongest engine we have. league rules (M-D mechanics, no M-D items), closed sheets, best of 3.`,
   `"play" — I challenge you; his six is a weighted draw from his likely teams, shown when the series ends.`,
   `"play <id>" — a chosen six. "teams" — the list. Accept my challenge with your team from the teambuilder.`,
 ];
@@ -116,7 +116,7 @@ function onPM(from, msg) {
   const userid = toID(from);
   if (userid === toID(BOT)) return;
   const name = from.replace(/^[^A-Za-z0-9]/, '').trim();
-  if (msg.startsWith('/challenge ')) { // he challenged me: accept only closed sheets in Reg M-C
+  if (msg.startsWith('/challenge ')) { // he challenged me: accept only closed sheets in the sim format
     const fmt = msg.slice(11).split('|')[0];
     if (!toID(fmt).startsWith(FORMAT)) { send(`|/reject ${name}`); pm(name, `I only play ${FORMAT}. PM me "play" and I'll challenge you.`); return; }
     if (!/!\s*open\s*team\s*sheets/i.test(fmt)) { send(`|/reject ${name}`); pm(name, 'That challenge has open team sheets. PM me "play" and I\'ll send a closed-sheet best of 3.'); return; }
