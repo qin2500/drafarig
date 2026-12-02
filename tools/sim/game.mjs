@@ -29,7 +29,7 @@ export async function playGame(p1, p2, seed, { keepLog = false, notes = false, m
   const sets = { p1: setsFromText(p1.text), p2: setsFromText(p2.text) };
   const spread = { p1: spreadUsers(sets.p1), p2: spreadUsers(sets.p2) };
   const wgUsers = { p1: new Set(sets.p1.filter((s) => s.moves.includes('wideguard')).map((s) => s.species)), p2: new Set(sets.p2.filter((s) => s.moves.includes('wideguard')).map((s) => s.species)) };
-  const blank = () => ({ brought: [], leads: [], tr: 0, mega: [], megaTurn: null, fainted: 0, tailwind: 0, movers2: 0, doubleProtect: 0, moves: 0, failed: 0, wideGuard: 0, wgChances: 0, chilly: 0 });
+  const blank = () => ({ brought: [], leads: [], tr: 0, mega: [], megaTurn: null, fainted: 0, tailwind: 0, movers2: 0, doubleProtect: 0, moves: 0, failed: 0, wideGuard: 0, wgChances: 0, chilly: 0, used: {} });
   const sum = { p1: blank(), p2: blank() };
   const active = { p1: ['', ''], p2: ['', ''] };
   let winner = null, turns = 0, log = '', lastMover = null, lastMove = null;
@@ -55,7 +55,7 @@ export async function playGame(p1, p2, seed, { keepLog = false, notes = false, m
         } else if (p[1] === 'move') {
           const side = p[2].slice(0, 2), id = toID(p[3]);
           lastMover = side; lastMove = p[2];
-          if (!p.slice(4).some((x) => x.startsWith('[from]'))) { sum[side].moves++; moved[side].push(id); if (id === 'wideguard') sum[side].wideGuard++; if (id === 'chillyreception') sum[side].chilly++; }
+          if (!p.slice(4).some((x) => x.startsWith('[from]'))) { sum[side].moves++; moved[side].push(id); sum[side].used[id] = (sum[side].used[id] ?? 0) + 1; if (id === 'wideguard') sum[side].wideGuard++; if (id === 'chillyreception') sum[side].chilly++; }
         } else if (p[1] === '-fail' && p[2] === lastMove && !p.some((x) => x.startsWith('[from]'))) sum[p[2].slice(0, 2)].failed++;
         else if (p[1] === '-fieldstart' && /Trick Room/.test(p[2])) { const of = p.find((x) => x.startsWith('[of] ')); sum[of ? of.slice(5, 7) : lastMover].tr++; }
         else if (p[1] === '-sidestart' && /Tailwind/.test(p[3] ?? '')) sum[p[2].slice(0, 2)].tailwind++;
