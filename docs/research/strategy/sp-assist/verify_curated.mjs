@@ -12,7 +12,7 @@ function side(x) {
   const item = m ? m.item : x.item ?? '';
   const ability = m ? toID(mech.species[species].abilities[0]) : x.ability;
   const nature = toID(x.nature ?? 'serious');
-  return { set: { species, item, ability, nature, moves: [], sp: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0, ...(x.sp ?? {}) } }, state: { form: x.form ?? '' } };
+  return { set: { species, item, ability, nature, moves: [], sp: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0, ...(x.sp ?? {}) } }, state: { form: x.form ?? '', mega: !!m } }; // explicit: a base id holding its stone is NOT the Mega (the engine's default would be)
 }
 let bad = 0, n = 0;
 // optional: explicit guide / mock modules (paths from the repo root), e.g. a draft guide before it replaces lib/guides/5v3.mjs
