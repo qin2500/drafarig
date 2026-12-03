@@ -243,7 +243,8 @@ test('teambuilder (Ning in scope): Guide box with notes (4 + more), calcs from y
 
 test('Deep dive: a tab only when the guide has one; ranking, every six with paste, copy and import; ZhuZi\'s real deep dive validates', async (t) => {
   // the real Week 3 data: every six keeps its paste and leads, every calc survives validation
-  const real = (await import('../lib/guides/5v3.mjs')).default;
+  // (2026-12-03: moved out of lib/ to keep the Worker bundle under 3 MB; ZhuZi is out of the playoffs)
+  const real = { ...(await import('../lib/guides/5v3.mjs')).default, deep: (await import('../docs/research/strategy/sim/5v3-deep.mjs')).default };
   const { guide: rg } = validateGuide(real, mech);
   assert.equal(rg.deep.sixes.length, real.deep.sixes.length);
   assert.ok(rg.deep.sixes.every((s) => s.paste.includes('@')));
