@@ -16,7 +16,7 @@ const baseOf = (speciesName) => { const sp = DEX.species.get(speciesName); retur
 export function newMon(set, side, i) {
   return { key: `${side}:${i}`, side, i, set, species: set.species, mega: false, hp: 1, status: '', boosts: {}, fainted: false, pos: -1,
     itemGone: false, form: set.species === 'aegislash' ? 'shield' : '', entered: -1, lastMove: '', protectStreak: 0, movesUsed: [], locked: '',
-    taunt: 0, seen: false, brought: false, shown: { moves: [], item: '', ability: '' } };
+    taunt: 0, perish: 0, commanding: false, commandee: '', seen: false, brought: false, shown: { moves: [], item: '', ability: '' } };
 }
 
 export class Tracker {
@@ -94,8 +94,19 @@ export class Tracker {
   on_replace(p) { this.on_switch(p); }
   leave(m) {
     m.charging = '';
-    m.pos = -1; m.boosts = {}; m.locked = ''; m.protectStreak = 0; m.movesUsed = []; m.lastMove = ''; m.taunt = 0;
+    m.pos = -1; m.boosts = {}; m.locked = ''; m.protectStreak = 0; m.movesUsed = []; m.lastMove = ''; m.taunt = 0; m.perish = 0;
+    this.release(m);
     if (m.set.species === 'aegislash') m.form = 'shield';
+  }
+  /** A Pokémon that was commanding (or being commanded) stops: Tatsugiri comes out when Dondozo leaves or faints. */
+  release(m) {
+    m.commanding = false; m.commandee = '';
+    for (const x of [...this.mons.p1, ...this.mons.p2]) if (x.commandee === m.key) { x.commanding = false; x.commandee = ''; }
+  }
+  on__activate(p) {
+    if (p[2] !== 'ability: Commander') return;
+    const m = this.monOf(p[1]), of = p.find((x) => x.startsWith('[of] ')), d = of ? this.monOf(of.slice(5)) : null;
+    if (m) { m.commanding = true; m.commandee = d?.key ?? ''; }
   }
   on_detailschange(p) { this.forme(p); }
   on__formechange(p) { this.forme(p); }
@@ -129,7 +140,7 @@ export class Tracker {
   on__damage(p) { const m = this.monOf(p[1]); if (!m) return; const s = hpOf(p[2]); m.hp = s.hp; if (s.fnt) m.fainted = true; if (s.status) m.status = s.status; }
   on__heal(p) { this.on__damage(p); }
   on__sethp(p) { this.on__damage(p); }
-  on_faint(p) { const m = this.monOf(p[1]); if (m) { m.fainted = true; m.hp = 0; } this.events.push(`${p[1]} fainted`); }
+  on_faint(p) { const m = this.monOf(p[1]); if (m) { m.fainted = true; m.hp = 0; m.perish = 0; this.release(m); } this.events.push(`${p[1]} fainted`); }
   on__boost(p, sign = 1) { const m = this.monOf(p[1]); if (!m) return; const k = p[2]; m.boosts[k] = Math.max(-6, Math.min(6, (m.boosts[k] ?? 0) + sign * Number(p[3]))); }
   on__unboost(p) { this.on__boost(p, -1); }
   on__setboost(p) { const m = this.monOf(p[1]); if (m) m.boosts[p[2]] = Number(p[3]); }
@@ -140,7 +151,7 @@ export class Tracker {
   on__curestatus(p) { const m = this.monOf(p[1]); if (m) m.status = ''; }
   on__enditem(p) { const m = this.monOf(p[1]); if (m && !p.some((x) => x.startsWith('[from] move: Thief'))) { m.itemGone = true; m.locked = ''; } }
   on__item(p) { const m = this.monOf(p[1]); if (m) m.itemGone = toID(p[2]) !== m.set.item; }
-  on__start(p) { const m = this.monOf(p[1]); if (m && /taunt/i.test(p[2])) m.taunt = 3; }
+  on__start(p) { const m = this.monOf(p[1]); if (!m) return; if (/taunt/i.test(p[2])) m.taunt = 3; const pr = /^perish(\d)$/.exec(p[2] ?? ''); if (pr) m.perish = Number(pr[1]); }
   on__end(p) { const m = this.monOf(p[1]); if (m && /taunt/i.test(p[2])) m.taunt = 0; }
   on__weather(p) {
     const w = toID(p[1]);

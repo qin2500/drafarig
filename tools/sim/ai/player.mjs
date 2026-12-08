@@ -324,7 +324,7 @@ export class HeuristicPlayer extends BattlePlayer {
     const hitsAlly = (x, y) => {
       if (x.kind !== 'move' || moveOf(x.move).target !== 'allAdjacent' || moveOf(x.move).category === 'Status') return false;
       const ak = S.active[x.side][x.pos], bk = S.active[x.side][1 - x.pos];
-      if (!ak || !bk || (y.kind === 'move' && PROTECTS.has(y.move)) || y.kind === 'switch') return false;
+      if (!ak || !bk || S.mons[bk].commanding || (y.kind === 'move' && PROTECTS.has(y.move)) || y.kind === 'switch') return false;
       return damage(S, S.mons[ak], S.mons[bk], x.move, { spread: true }).max > 0;
     };
     // double Protect (both actives Protect / Wide Guard / King's Shield) only when both face a likely KO

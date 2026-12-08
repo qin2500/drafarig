@@ -4,7 +4,11 @@
 // value function. Damage comes from lib/calc (cached per state); the result is an expected state (HP and "alive"
 // probabilities), not a sampled one.
 import { normalizeScenario } from '../../../lib/calc/scenario.mjs';
-import { calc, calcLoose, mech, moveOf, statsOf, abilityOf, typesOf, speciesOf, PROTECTS, SPREAD, SINGLE, toID } from './data.mjs';
+import * as D from './data.mjs';
+import { calc, calcLoose, mech, moveOf, statsOf, abilityOf, typesOf, speciesOf, PROTECTS, SPREAD, SINGLE, toID, DEX } from './data.mjs';
+
+// full Reg M-D: gates the one fix that would otherwise change M-C decisions (Toxic / Flame Orb end-of-turn status)
+const MD = D.MD ?? /regmd/.test(D.FORMAT ?? '');
 
 const SIDES = ['p1', 'p2'];
 export const foe = (s) => (s === 'p1' ? 'p2' : 'p1');
@@ -16,10 +20,30 @@ export function snapshot(T) {
   for (const s of SIDES) for (const m of T.mons[s]) {
     mons[m.key] = { key: m.key, side: s, set: m.set, mega: m.mega, hp: m.fainted ? 0 : m.hp, alive: m.fainted ? 0 : 1, status: m.status, boosts: { ...m.boosts },
       form: m.form, itemGone: m.itemGone, firstTurn: m.pos >= 0 && T.firstTurn(m), lastMove: m.lastMove, protectStreak: m.protectStreak, movesUsed: [...m.movesUsed],
-      locked: m.locked, taunt: m.taunt, seen: m.seen, brought: m.brought, pos: m.pos, charging: m.charging ?? '', invuln: ['phantomforce', 'shadowforce', 'fly', 'dig', 'dive', 'bounce'].includes(m.charging ?? '') };
+      locked: m.locked, taunt: m.taunt, perish: m.perish ?? 0, commanding: !!m.commanding, commandee: m.commandee ?? '', seen: m.seen, brought: m.brought, pos: m.pos, charging: m.charging ?? '', invuln: ['phantomforce', 'shadowforce', 'fly', 'dig', 'dive', 'bounce'].includes(m.charging ?? '') };
   }
-  return { mons, active: { p1: T.active.p1.map((m) => (m && !m.fainted ? m.key : null)), p2: T.active.p2.map((m) => (m && !m.fainted ? m.key : null)) },
+  const S = { mons, active: { p1: T.active.p1.map((m) => (m && !m.fainted ? m.key : null)), p2: T.active.p2.map((m) => (m && !m.fainted ? m.key : null)) },
     side: structuredClone(T.side), field: { ...T.field }, turn: T.turn };
+  for (const s of SIDES) applyCommander(S, s);
+  return S;
+}
+/** Commander: a Tatsugiri beside a Dondozo (opponent's only) goes inside it (no action, untargetable) and Dondozo gets +2 in every stat. */
+function applyCommander(S, side) {
+  const ms = S.active[side].map((k) => (k ? S.mons[k] : null));
+  for (const [t, d] of [[ms[0], ms[1]], [ms[1], ms[0]]]) {
+    if (!t || !d || t.commanding || t.alive <= 0 || d.alive <= 0 || !t.set.species.startsWith('tatsugiri') || d.set.species !== 'dondozo' || abilityOf(t.set, t.mega) !== 'commander') continue;
+    if (Ms(S, side).some((x) => x.commandee === d.key)) continue;
+    t.commanding = true; t.commandee = d.key;
+    for (const k of ['atk', 'def', 'spa', 'spd', 'spe']) d.boosts[k] = Math.min(6, (d.boosts[k] ?? 0) + 2);
+  }
+}
+const Ms = (S, side) => S.active[side].filter(Boolean).map((k) => S.mons[k]);
+/** Shadow Tag / Arena Trap: an adjacent live foe holding the ability traps this Pokémon (Ghosts, Shed Shell, the user itself excepted; Arena Trap: grounded only). */
+export function trappedBy(S, m) {
+  if (m.pos < 0 || !S.active[m.side].includes(m.key)) return false;
+  if (typesOf(m.set, m.mega).includes('Ghost') || (m.set.item === 'shedshell' && !m.itemGone)) return false;
+  const mine = abilityOf(m.set, m.mega);
+  return Ms(S, foe(m.side)).some((f) => f.alive > 0 && !f.commanding && ((abilityOf(f.set, f.mega) === 'shadowtag' && mine !== 'shadowtag') || (abilityOf(f.set, f.mega) === 'arenatrap' && grounded(m))));
 }
 const clone = (S) => ({ mons: Object.fromEntries(Object.entries(S.mons).map(([k, m]) => [k, { ...m, boosts: { ...m.boosts } }])), active: { p1: [...S.active.p1], p2: [...S.active.p2] },
   side: { p1: { ...S.side.p1 }, p2: { ...S.side.p2 } }, field: { ...S.field }, turn: S.turn });
@@ -81,6 +105,7 @@ export function speed(S, m) {
   if (m.set.item === 'choicescarf' && !m.itemGone) s = Math.floor(s * 1.5);
   if (S.side[m.side].tailwind > 0) s *= 2;
   const ab = abilityOf(m.set, m.mega);
+  if (ab === 'unburden' && m.itemGone && m.set.item) s *= 2; // item consumed / knocked off
   const w = wx(S);
   if ((ab === 'chlorophyll' && w === 'Sun') || (ab === 'swiftswim' && w === 'Rain') || (ab === 'sandrush' && w === 'Sand') || (ab === 'slushrush' && w === 'Snow')) s *= 2;
   return s;
@@ -117,8 +142,9 @@ export function optionsFor(S, side, pos, legal = null) {
   const key = S.active[side][pos];
   if (!key) return [{ kind: 'pass', side, pos }];
   const m = S.mons[key];
+  if (m.commanding) return [{ kind: 'pass', side, pos }];
   const out = [];
-  const foes = S.active[foe(side)].map((k, i) => (k ? i : -1)).filter((i) => i >= 0);
+  const foes = S.active[foe(side)].map((k, i) => (k && !S.mons[k].commanding ? i : -1)).filter((i) => i >= 0);
   const ally = S.active[side][1 - pos];
   const moves = legal ? legal.moves.filter((x) => !x.disabled).map((x) => toID(x.id ?? x.move)) : m.set.moves;
   // Mega Evolve on the first turn it can (ours: the request says; theirs: a stone holder while none of theirs is Mega)
@@ -129,6 +155,7 @@ export function optionsFor(S, side, pos, legal = null) {
     if (!legal && m.locked && m.locked !== id && moves.includes(m.locked)) continue;
     if (!legal && m.charging && id !== m.charging) continue;
     if (!legal && m.taunt > 0 && mv.category === 'Status') continue;
+    if (!legal && m.set.item === 'assaultvest' && !m.itemGone && mv.category === 'Status') continue; // Assault Vest: no status moves, Protect included
     if (id === 'fakeout' || id === 'firstimpression') { if (!m.firstTurn) continue; }
     if (id === 'lastresort' && m.set.moves.some((x) => x !== 'lastresort' && !m.movesUsed.includes(x))) continue;
     // a charge move outside its weather wastes a turn (the resolver doesn't model the charge): only in sun or with Power Herb
@@ -155,7 +182,7 @@ export function optionsFor(S, side, pos, legal = null) {
   }
   // every move filtered out (Kangaskhan with only Fake Out / Last Resort after a switch): Showdown still needs a move
   const bench = legal ? legal.switches : Object.values(S.mons).filter((x) => x.side === side && x.alive > 0 && !S.active[side].includes(x.key) && (x.brought || side === legal?.side)).map((x) => x.key);
-  if (!legal?.trapped) for (const k of bench) out.push({ kind: 'switch', side, pos, to: k });
+  if (!(legal ? legal.trapped : trappedBy(S, m))) for (const k of bench) out.push({ kind: 'switch', side, pos, to: k });
   // every move fails (Kangaskhan after a flinched Fake Out: Fake Out disabled, Last Resort fails) and no switch: Showdown
   // still needs a move; it's marked as failing so the model gives it no effect
   if (!out.length && moves.length) { const id = moves[0], t = ['normal', 'any', 'adjacentFoe'].includes(moveOf(id).target) ? foes[0] ?? 0 : null; out.push({ kind: 'move', side, pos, move: id, target: t, mega, fails: true }); }
@@ -190,7 +217,7 @@ const SETTERS = { drought: 'Sun', drizzle: 'Rain', sandstream: 'Sand', snowwarni
 const INTIM_BLOCK = new Set(['clearbody', 'innerfocus', 'oblivious', 'owntempo', 'scrappy', 'hypercutter', 'whitesmoke', 'fullmetalbody', 'mirrorarmor', 'guarddog']);
 function enter(S, side, pos, key) {
   const old = S.active[side][pos];
-  if (old) { const o = S.mons[old]; o.boosts = {}; o.pos = -1; if (o.set.species === 'aegislash') o.form = 'shield'; }
+  if (old) { const o = S.mons[old]; o.boosts = {}; o.pos = -1; o.perish = 0; o.commanding = false; o.commandee = ''; for (const x of Ms(S, side)) if (x.commandee === old) { x.commanding = false; x.commandee = ''; } if (o.set.species === 'aegislash') o.form = 'shield'; }
   S.active[side][pos] = key;
   const m = S.mons[key];
   m.pos = pos; m.brought = true;
@@ -204,6 +231,7 @@ function enter(S, side, pos, key) {
     if (tab === 'competitive') t.boosts.spa = Math.min(6, (t.boosts.spa ?? 0) + 2);
   }
   if (SETTERS[ab]) { S.field.weather = SETTERS[ab]; S.field.weatherTurns = 5; }
+  applyCommander(S, side);
 }
 const accOf = (mv, a) => (mv.accuracy === true ? 1 : (mv.accuracy / 100) * (abilityOf(a.set, a.mega) === 'compoundeyes' ? 1.3 : 1));
 /** Probability that `amount` (min..max uniform) is at least `hp`. */
@@ -229,7 +257,7 @@ export function resolve(S0, acts) {
   const order = acts.filter((a) => a.kind !== 'pass').map((a) => {
     const m = actor(a);
     return { a, key: m?.key, pri: a.kind === 'switch' ? 7 : priorityOf(m, a.move), spe: m ? speed(S, m) : 0 };
-  }).filter((x) => x.key);
+  }).filter((x) => x.key && !S.mons[x.key].commanding);
   const tr = S.field.tr > 0;
   order.sort((x, y) => y.pri - x.pri || (tr && x.pri < 7 ? x.spe - y.spe : y.spe - x.spe) || (x.a.side === 'p1' ? -1 : 1));
   for (const { a, key } of order) {
@@ -244,6 +272,17 @@ export function resolve(S0, acts) {
   }
   // end of turn: Sitrus already applied on hit; weather / field countdowns are the tracker's job (next turn)
   if (S.field.tr > 0 && turnFx.trToggled !== 'set') S.field.tr = Math.max(0, S.field.tr - 1);
+  for (const s of SIDES) for (const t of Ms(S, s)) {
+    // Perish Song: the count drops at the end of the turn; at 0 the Pokémon faints (switching out clears it)
+    if (t.perish > 0 && t.alive > 0 && --t.perish === 0) { t.hp = 0; t.alive = 0; log.push(`${name(t)} faints (Perish Song)`); }
+    // Toxic / Flame Orb: the holder is poisoned / burned at the end of the turn
+    const orb = t.set.item === 'toxicorb' ? 'tox' : t.set.item === 'flameorb' ? 'brn' : '';
+    if (MD && orb && !t.itemGone && !t.status && t.alive > 0) {
+      const ty = typesOf(t.set, t.mega);
+      if (!(orb === 'tox' ? ty.includes('Poison') || ty.includes('Steel') : ty.includes('Fire'))) { t.status = orb; log.push(`${name(t)} is ${orb === 'tox' ? 'poisoned' : 'burned'} by its orb`); }
+    }
+  }
+  for (const s of SIDES) for (const t of Ms(S, s)) if (t.commanding && (S.mons[t.commandee]?.alive ?? 0) <= 0.02) { t.commanding = false; t.commandee = ''; }
   S.log = log;
   return S;
 }
@@ -277,6 +316,7 @@ function useMove(S, m, a, act, fx, log, acts) {
   const isProt = PROTECTS.has(id);
   m.protectStreak = isProt || id === 'wideguard' ? m.protectStreak + 1 : 0;
   if (m.set.species === 'aegislash') m.form = mv.category === 'Status' ? (id === 'kingsshield' ? 'shield' : m.form) : 'blade';
+  if (id === 'perishsong') { for (const s of SIDES) for (const t of Ms(S, s)) if (t.alive > 0 && !t.perish && abilityOf(t.set, t.mega) !== 'soundproof') t.perish = 4; log.push(`${name(m)} Perish Song`); return; }
   if (isProt) { if (id === 'kingsshield') fx.kingsShield = { ...(fx.kingsShield ?? {}), [m.key]: act }; fx.protect[m.key] = act * (m.protectStreak > 1 ? 1 / 3 : 1); S.protects ??= { p1: 0, p2: 0 }; S.protects[m.side] += act; log.push(`${name(m)} protects`); return; }
   if (id === 'wideguard') { fx.wideGuard[m.side] = Math.max(fx.wideGuard[m.side], act); log.push(`${name(m)} Wide Guard`); return; }
   if (id === 'followme' || id === 'ragepowder') { fx.redirect[m.side] = m.key; fx.rp[m.side] = id === 'ragepowder'; log.push(`${name(m)} redirects`); return; }
@@ -302,8 +342,9 @@ function useMove(S, m, a, act, fx, log, acts) {
     useMove(S, S.mons[al], again, act * (fx.act[al] ?? S.mons[al].alive), fx, log, acts);
     return;
   }
-  const { list, spread } = targetsOf(S, m, a);
-  let targets = list;
+  const tg = targetsOf(S, m, a);
+  let targets = tg.list.filter((k) => !S.mons[k].commanding); // a Pokémon inside Dondozo can't be hit
+  const spread = tg.spread && targets.length > 1;
   // redirection (single-target foe moves)
   const fs = foe(m.side);
   const red = fx.redirect[fs];
@@ -356,6 +397,13 @@ function useMove(S, m, a, act, fx, log, acts) {
     if (t.alive < 0.02) { t.alive = 0; t.hp = 0; }
     if (t.set.item === 'sitrusberry' && !t.itemGone && t.hp > 0 && t.hp <= 0.5) { t.hp = Math.min(1, t.hp + 0.25); t.itemGone = true; }
     dealt += (before - t.hp);
+    // Weakness Policy: a super-effective hit that doesn't KO gives +2 Attack / Sp. Atk and uses the item up
+    if (t.set.item === 'weaknesspolicy' && !t.itemGone && t.alive > 0 && mv.type && DEX.getEffectiveness(mv.type, typesOf(t.set, t.mega)) > 0) {
+      const q = p * (1 - pKO);
+      for (const k of ['atk', 'spa']) t.boosts[k] = Math.min(6, (t.boosts[k] ?? 0) + 2 * q);
+      t.wpFired = (t.wpFired ?? 0) + q;
+      if (q >= 0.5) t.itemGone = true;
+    }
     // Fake Out flinch: only if the target hasn't moved yet
     if (id === 'fakeout' && !fx.moved[tk] && !NO_FLINCH.has(abilityOf(t.set, t.mega))) fx.flinch[tk] = Math.min(1, (fx.flinch[tk] ?? 0) + p);
     // secondary stat drops / burns (expected)
@@ -366,6 +414,10 @@ function useMove(S, m, a, act, fx, log, acts) {
   }
   // user side effects
   if (dealt > 0 && m.set.item === 'lifeorb' && !m.itemGone && abilityOf(m.set, m.mega) !== 'magicguard' && abilityOf(m.set, m.mega) !== 'sheerforce') m.hp = Math.max(0, m.hp - 0.1 * act);
+  if (id === 'orderup' && dealt > 0) {
+    const tat = Ms(S, m.side).find((x) => x.commanding && x.commandee === m.key);
+    if (tat) { const k = tat.set.species.includes('droopy') ? 'def' : tat.set.species.includes('stretchy') ? 'spe' : 'atk'; m.boosts[k] = Math.min(6, (m.boosts[k] ?? 0) + act); }
+  }
   if (mv.drain && dealt > 0) m.hp = Math.min(1, m.hp + dealt * mv.drain[0] / mv.drain[1] * 0.5);
   if (mv.recoil && dealt > 0) m.hp = Math.max(0, m.hp - dealt * mv.recoil[0] / mv.recoil[1] * 0.5);
   if (mv.self?.boosts) for (const [k, v] of Object.entries(mv.self.boosts)) m.boosts[k] = Math.max(-6, Math.min(6, (m.boosts[k] ?? 0) + v * act));
@@ -426,10 +478,14 @@ export function valueParts(S, side, brought = 4) {
     let total = 0;
     for (const m of ms) {
       let w = m.alive * (0.35 + 0.65 * m.hp);
+      // Perish Song: a Pokémon on 1 is as good as fainted; on 2-3 it loses most of its worth if it can't switch out (trapped)
+      if (m.perish > 0) w *= m.perish === 1 ? 0.1 : trappedBy(S, m) ? (m.perish === 2 ? 0.3 : 0.5) : m.perish === 2 ? 0.6 : 0.85;
+      if (m.wpFired) w += 0.05 * m.wpFired * m.alive; // a fired Weakness Policy: the holder is worth more (the hit that fired it costs)
       const phys = statsOf(m.set, m.mega).atk >= statsOf(m.set, m.mega).spa;
       const st = m.status || (m.statusP > 0 ? m.statusKind : '');
       const sp = m.status ? 1 : m.statusP ?? 0;
-      if (st === 'brn' && phys) w -= 0.25 * sp * m.alive;
+      const orbHolder = MD && ['flameorb', 'toxicorb'].includes(m.set.item) && !m.itemGone; // a Guts / Poison Heal holder wants it
+      if (st === 'brn' && phys && !orbHolder) w -= 0.25 * sp * m.alive;
       if (st === 'par') w -= 0.15 * sp * m.alive;
       if (st === 'slp') w -= 0.3 * sp * m.alive;
       if (m.pos >= 0) {

@@ -1,0 +1,19 @@
+{
+ "note": "M-C baseline: a01 vs z04, heuristic AIs, seeds 1 and 2, captured before the Reg M-D AI changes",
+ "games": [
+  {
+   "seed": 1,
+   "winner": "p1",
+   "turns": 4,
+   "errors": 0,
+   "logSha256": "31c8cf81b06be07f95a6c9ad5c9911b0f7a04d10a3470fb5d6cf08bf4ab3df10"
+  },
+  {
+   "seed": 2,
+   "winner": "p1",
+   "turns": 7,
+   "errors": 0,
+   "logSha256": "9ad5b618ee3be7d1702480b5a34ae786e527e01943384bc184fa9fc9ccfb2fb8"
+  }
+ ]
+}

@@ -317,7 +317,7 @@ export class EnginePlayer extends HeuristicPlayer {
         if (!p) { S.mons[m0.key] = { ...m0, boosts: { ...m0.boosts }, brought: false, pos: -1 }; continue; }
         const pos = p.isActive ? side.active.indexOf(p) : -1;
         S.mons[m0.key] = { ...m0, mega: !!p.species.isMega, hp: p.hp / p.maxhp, alive: p.hp > 0 && !p.fainted ? 1 : 0, status: p.status || '',
-          boosts: { ...p.boosts }, form: p.species.id === 'aegislashblade' ? 'blade' : m0.set.species === 'aegislash' ? 'shield' : m0.form, itemGone: !p.item,
+          boosts: { ...p.boosts }, form: p.species.id === 'aegislashblade' ? 'blade' : m0.set.species === 'aegislash' ? 'shield' : m0.form, itemGone: !p.item, perish: p.volatiles.perishsong ? p.volatiles.perishsong.duration ?? 0 : 0, commanding: !!p.volatiles.commanding,
           brought: true, pos, protectStreak: p.volatiles.stall ? 1 : 0, movesUsed: p.baseMoveSlots.filter((x) => x.used).map((x) => x.id), firstTurn: false, invuln: false, charging: '' };
         if (pos >= 0 && S.mons[m0.key].alive) S.active[sideId][pos] = m0.key;
       }

@@ -1,7 +1,8 @@
 // Shared data for the sim AI: the pinned Showdown build (move semantics, team import, PRNG) and the app's own calc engine
 // (lib/calc: damage and stats, parity-checked against Showdown in tools/sim/NOTES.md).
 import { createRequire } from 'node:module';
-import { mech, mechRaw, engine, newCalc } from '../../../test/calc-helpers.mjs';
+import { mech as mechApp, mechRaw as mechRawApp, engine as engineApp } from '../../../test/calc-helpers.mjs';
+import { buildMechMD, loadPatchedEngine } from './mech-md.mjs';
 import { setStats, loadMechanics } from '../../../lib/calc/mech.mjs';
 import { createCalc } from '../../../lib/calc/wrapper.mjs';
 
@@ -14,8 +15,12 @@ export const DEX = PS.Dex.mod('champions');
 import { FORMAT } from '../format.mjs';
 export { FORMAT };
 export const toID = (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
-export { mech };
-export const calc = newCalc();
+// Full Reg M-D (or SIM_MECH=md): the sim's own data overlay (species/items/moves the app's M-C data lacks); the app is untouched.
+export const MD = /regmd$/.test(FORMAT) || process.env.SIM_MECH === 'md';
+const mechRaw = MD ? buildMechMD(mechRawApp, DEX) : mechRawApp;
+const engine = MD ? await loadPatchedEngine() : engineApp;
+export const mech = MD ? loadMechanics(mechRaw) : mechApp;
+export const calc = createCalc(engine, mech);
 // A fallback calc for abilities lib/calc refuses (type changes: Mimicry, Protean…): the same engine, with Run Away (no
 // effect on damage) also legal for every species, so the refused side can be retried with it. With no terrain Mimicry
 // leaves the user's own types, so the retry is exact there.
