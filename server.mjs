@@ -1,5 +1,6 @@
 // Drafarig local server. Zero dependencies. Run:  node server.mjs   (or npm start)
-// Serves public/ and lib/ (shared ES modules), data/dex.json, and:
+// Serves public/ and lib/ (shared ES modules), data/dex.json, data/cores.json (the public Cores spec),
+// data/mechanics.json (the static Reg M-C projection the Prep calculator reads in the browser), and:
 //   GET /api/sheet  live league sheet on every call (no-store + cache-busting); falls back to the last good snapshot
 //   GET /api/usage  Smogon chaos stats for gen9championsvgc2026regmc, slimmed + cached 24 h in data/cache/
 import { createServer } from 'node:http';
@@ -39,14 +40,23 @@ async function getSheet() {
   const t0 = Date.now();
   try {
     if (process.env.DRAFARIG_OFFLINE) throw new Error('offline mode (DRAFARIG_OFFLINE is set)'); // for testing the fallback
-    const [boardCsv, draftsCsv, boardHtml] = await Promise.all([
+    const [boardCsv, draftsCsv, boardHtml, pairingCsv] = await Promise.all([
       get(csvUrl(GID.board, SHEET)),
       get(csvUrl(GID.drafts, SHEET)),
       get(htmlUrl(GID.board, SHEET)).catch(() => null), // colours are a cross-check only
+      // pairings are optional: one short read, no retry (as the Worker)
+      fetchText(csvUrl(GID.pairing, SHEET) + bust(), 8000).catch((e) => { log(`pairing tab unavailable: ${e.message || e}`); return null; }),
     ]);
-    const raw = { boardCsv, draftsCsv, boardHtml };
+    const raw = { boardCsv, draftsCsv, boardHtml, pairingCsv };
     buildLeague(raw, dex); // throws if the layout is unrecognisable: never save a bad snapshot
     const snap = { fetchedAt: new Date().toISOString(), raw };
+    // a failed Paring read keeps the saved copy's schedule, with the time it was read (as the Worker)
+    if (pairingCsv === null) {
+      try {
+        const prev = JSON.parse(await readFile(snapFile, 'utf8'));
+        if (typeof prev?.raw?.pairingCsv === 'string') { raw.pairingCsv = prev.raw.pairingCsv; snap.pairingReadAt = prev.pairingReadAt ?? prev.fetchedAt; }
+      } catch { /* no saved copy yet */ }
+    }
     await writeJson(snapFile, snap);
     const out = withLeague({ ...snap, stale: false });
     log(`sheet ok in ${Date.now() - t0} ms: ${out.league.coaches.reduce((s, c) => s + c.picks.length, 0)} picks${boardHtml ? '' : ' (board colours unavailable)'}`);
@@ -55,7 +65,7 @@ async function getSheet() {
     log(`sheet FAILED after ${Date.now() - t0} ms, serving last good copy: ${e.message || e}`);
     try {
       const snap = JSON.parse(await readFile(snapFile, 'utf8'));
-      return withLeague({ ...snap, stale: true, error: String(e.message || e) });
+      return withLeague({ ...snap, stale: true, error: 'live sheet unavailable' });
     } catch {
       const err = new Error(`Couldn't reach the league sheet and there is no saved copy yet: ${e.message || e}`);
       err.status = 502; throw err;
@@ -84,13 +94,22 @@ async function getUsage() {
 }
 
 const API = { '/api/sheet': getSheet, '/api/usage': getUsage };
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8' };
 // URL prefix -> directory. lib/ is shared with the browser.
-const STATIC = [['/lib/', join(ROOT, 'lib')], ['/data/dex.json', join(ROOT, 'data', 'dex.json')], ['/', join(ROOT, 'public')]];
+const STATIC = [['/lib/', join(ROOT, 'lib')], ['/data/dex.json', join(ROOT, 'data', 'dex.json')], ['/data/cores.json', join(ROOT, 'data', 'cores.json')], ['/data/mechanics.json', join(ROOT, 'data', 'mechanics.json')], ['/', join(ROOT, 'public')]];
 
 createServer(async (req, res) => {
-  const url = new URL(req.url, 'http://localhost');
+  // chat runs only on the Site (its mailbox and auth live in the Worker); the local server never offers it
+  if ((req.url ?? '').startsWith('/api/chat/')) {
+    res.writeHead(503, { 'content-type': TYPES['.json'], 'cache-control': 'no-store' });
+    return res.end(JSON.stringify({ error: 'chat-not-set-up' }));
+  }
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    res.writeHead(405, { 'allow': 'GET, HEAD', 'content-type': TYPES['.json'] });
+    return res.end(JSON.stringify({ error: 'Method not allowed' }));
+  }
   try {
+    const url = new URL(req.url, 'http://localhost');
     if (API[url.pathname]) {
       const body = JSON.stringify(await API[url.pathname]());
       res.writeHead(200, { 'content-type': TYPES['.json'], 'cache-control': 'no-store' });
@@ -105,7 +124,9 @@ createServer(async (req, res) => {
     res.end(data);
   } catch (e) {
     const status = e.code === 'ENOENT' || e.code === 'EISDIR' ? 404 : e.status || 500;
+    if (status >= 500) log(`${req.method} ${req.url} failed (${status}): ${e.message || e}`);
     res.writeHead(status, { 'content-type': TYPES['.json'] });
-    res.end(JSON.stringify({ error: String(e.message || e) }));
+    const message = status === 404 ? 'Not found' : status === 502 ? 'Upstream data unavailable. Please try again.' : 'Request could not be completed';
+    res.end(JSON.stringify({ error: message }));
   }
 }).listen(PORT, HOST, () => console.log(`Drafarig running at http://localhost:${PORT}  (Ctrl+C to stop)`));

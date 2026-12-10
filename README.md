@@ -18,7 +18,7 @@ Then open http://localhost:4600. The server binds to 127.0.0.1 only. Change the 
 ## Test
 
 ```sh
-npm test               # node --test, 22 tests: sheet parsing, name matching, budget feasibility, optimizer, scoring
+npm test               # builds the Worker artifact, then node --test: 458 tests (calc engine, searches, Prep UI on a stub DOM, Build, chat, Worker)
 ```
 
 The tests use a saved copy of the real sheet in `test/fixtures/`, so they run offline.
@@ -39,6 +39,98 @@ The tests use a saved copy of the real sheet in `test/fixtures/`, so they run of
 | `tools/build-data.mjs` | Regenerates `data/dex.json` from `docs/research/` plus Showdown's type chart and sprite names (`npm run build-data`) |
 
 `lib/` is shared by the server, the browser and the tests.
+
+## Teams (Battle Prep › Teams, `#prep/teams`)
+
+Your sets live in teams of up to 6 from your 10 drafted Pokémon, like Showdown's teambuilder; "Imported sets" is the one box
+for sets in no team. A set belongs to one team: copying it to another team makes an independent copy (same history), moving
+it keeps it. Teams can be created, renamed, duplicated, deleted (sets go to the box; Undo), exported and imported as
+Showdown text (a Showdown export's EVs convert to Stat Points on import, with a note per set; only sets that can't be legal
+are held back, by name). A matchup brings one team ("Bring" on its Sets tab); a new matchup brings the last team used. Species clause,
+two Mega Stones and a repeated item are warnings, never blocks. Existing prep moves into teams once, on load, after a backup
+is kept on the device (Backup › Teams has Undo). Logic: `lib/prep-teams.mjs`; screens: `public/prep-teams.js`.
+
+## Move search (`#prep/moves`)
+
+Who in a scope (one opponent's 10, all opponents, the whole draft board, your 10) can LEARN a move: by name, type, category,
+minimum power, flags (spread, priority, contact, sound, secondary effect) and ability. Full legal learnsets from
+`data/mechanics.json`, never usage, so drafted mons with no ladder data are included. Abilities that power the move up are
+starred (Sheer Force + a secondary effect, Technician + ≤ 60 BP, …); each result has a worst-case damage chip into your sets
+that opens the workbench. Logic: `lib/move-search.mjs`; screen: `public/prep-moves.js`.
+
+## Worst-case threats ("Can wreck you", "Threats to this mon")
+
+`lib/threat-scan.mjs` implements `docs/research/strategy/threat-scan.md` §2: every form of every drafted opponent mon, its full
+learnset × each damage-relevant ability × Life Orb / the move type's item / its ladder item (Megas: their stone), max offence,
+spread ×0.75, every weather or terrain their roster can set (and your own sun around Mega Charizard Y), into your saved sets.
+Ranked by OHKO odds × plausibility (×1.25 spread, ×1.25 priority); no-usage mons are not down-weighted. The Brief's "Can wreck
+you" shows what OHKOs Mega Charizard Y, spread double KOs, priority KOs and the top 3 per mon; the teambuilder lists the
+threats to the set being edited. Each row names its conditions and whether it's the ladder set or a learnset worst case.
+Goldens G1–G7 are in `test/threat-scan.test.mjs`.
+
+## Matchup guides (`lib/guides/`)
+
+A guide is curated advice for one matchup (`docs/research/strategy/guide-schema.md`), one `lib/guides/<pov>v<opp>.mjs` each,
+listed statically in `lib/guides/index.mjs` (tolerant validation, matched by the opponent's name, stale detection from
+`rosters` or the species it mentions). `public/prep-guide.js` puts it into the existing screens
+(`docs/research/ux/matchup-guide.md`): the Brief's "Game plan" card (remember, bring, "His preview shows…" which sets the
+Brief to those 4, folded leads / tells / how we lose / endgame / our double KOs), a "G" dot and Guide blocks on the detail
+sheets, a Guide box in the teambuilder ("Guide runs …" · Try it), every guide number as a workbench link with a "Guide: … ·
+now …" line, its double targets and answers merged into "Can wreck you", "Import as team" / "Update from guide" (never
+overwrites; "Use guide version" adds a version), a Fill row on the Plan board, a Move search sub-line, and a "Game plan"
+button on Brief, Plan and Sets. Only for your own side; no guide = the screens as before.
+
+Every calc in every guide and curated mock must reproduce in the app's engine within 0.5 points of its stated range
+(`test/curated-calcs.test.mjs`, one failure list; known exceptions sit in its `PENDING` list with a reason).
+
+## Mocks (`#prep/mocks`)
+
+Play a friend's next opponent on Showdown (`docs/research/ux/mocks.md`): pick the friend and the week, then **Open as X**
+opens the normal matchup workspace from X's side (Jacky vs Calvin = `#prep/4v8`) with a banner ("Mock · playing as Jacky vs
+Calvin · nothing here touches your own prep", Copy for Showdown, Exit). There the mock's team IS "your sets" and "your teams"
+(`public/prep-mockpov.js`: `P.docs.mysets` / `P.docs.teams` read the mock on its screens, one team per variant in Sets ›
+Bring): Brief, Can wreck you, Plan, Sets, the teambuilder, Calcs, the workbench and Practice all work as for your own
+matches. The curated notes render as the Brief's Game plan card (guide renderers; every calc a workbench link); a generated
+mock adds Watch out / Your KOs there. Edits save to the mock's record (labelled "edited"); the workspace carries `mock`
+(its record id) and is never one of your matchups, teams or saved lists. Your own documents are written only through
+`R` in `public/prep.js`, so a mock can't reach them (tested byte-identical). "Record & note for Y" keeps the Team / Notes /
+Log screen with the running record and the note for the friend (never your own sets). Storage: optional `mocks` entries on
+the pilot document and the optional `mock` field on a workspace (no version bump).
+
+- **Curated** (`lib/mocks/<x>v<y>.mjs`, static registry in `lib/mocks/index.mjs`, tolerant validation, stale when either
+  roster changes).
+- **Generated** (`lib/mock-gen.mjs`, `docs/research/dev/mocks-plan.md` §2) when there's no curated one: both directions of the
+  worst-case threat scan over X's drafted 10 vs Y's, scored by offence into Y, Y's hits back, shared spread weaknesses and
+  roles (weights in code), then every legal six is enumerated: species clause by dex number, at most one Mega, the item clause
+  (a moved item marks the set "matchup-tuned"); every set is made coherent (a Choice item runs no status moves, no two moves of one type unless a spread / stronger single-target split, Protect kept where the ladder runs it). No-usage mons stay in (full-learnset worst case). Variants: best six, best with
+  another Mega, next best. Each set is labelled ladder / matchup-tuned / worst case / your guess / edited.
+- **Edit ›** changes a mock set (nature, item, ability, moves, Stat Points); saved on the mock's record only. **Regenerate**
+  asks first when it would replace your edits. "Use my saved guesses of X's sets" is opt-in, with a warning that the friend
+  will see them. The generated team is stored on the record the first time you copy, log or edit it.
+
+## Teambuilder (the set editor: a team's slot, or a matchup's Sets)
+
+Opening one of your sets opens the teambuilder (`#prep/my-sets/<id>`, `#prep/w/<ws>/sets/<id>`), laid out like Showdown's
+(our own markup and CSS; sprites are the app's portraits):
+
+- **Checking against** a scope: your marked or first scheduled opponent by default, any other opponent, or the whole league.
+- **Team strip**: your 6 for that opponent, then the rest of your 10; tap one to edit its set.
+- **Set card**: nickname, item and the 4 moves as type-to-search fields (legal lists only), ability, mini stats.
+- **Stats panel**: a 0–32 Stat Point slider per stat (66 in total) with nature colours, base, bar, final stat and the remaining
+  count. The sliders carry **marks**: Speed points that outspeed or tie their mons (ladder spread where known), the least
+  SpA/Atk for an OHKO / 2HKO / +2 OHKO with a setup move / OHKO with Life Orb (dashed when it needs another nature or item),
+  and HP + Def/SpD pairs that survive their strongest common hit. Tap a mark for its one-line calc.
+- **Calc strip**: tap a move to see it against their mons (+0, the setup stage, and no-sun for a Drought set).
+- **Pin as A**, then drag or tap a **try:** idea: a diff bar shows Speed rank, marks gained or lost and the bulk score.
+- **Save version / Save as a new set / Discard**, history, and Showdown **Import / Export**. Nothing saves until you press Save.
+- **Workbench** (`public/prep-workbench.js`): a strip value, a mark's "Open in the workbench", a "no OHKO" target or a diff
+  item opens that calc with both sides editable (SP, nature, item, ability, stages, their spread) and the field (weather,
+  terrain, screens, Helping Hand, crit, Intimidate, target HP). **Apply to my set** writes your side into the draft; **Save as
+  calc** files it under that opponent's Calcs. On a phone it is a full-screen sheet with You / Them / Field tabs.
+
+Marks come from `lib/prep-build.mjs` (`speedMarks`, `koMarks`, `surviveMarks`) over `lib/calc/threshold.mjs`. They depend on
+the set's item, nature and moves, not its Stat Points, so dragging never runs the damage engine. Old `#…/build` links open Sets,
+and `#…/build/<n>` opens that pick's set here. The Rotom-Fan and Mega Charizard Y reference cases are in `test/prep-build.test.mjs`.
 
 ## Check a pick
 

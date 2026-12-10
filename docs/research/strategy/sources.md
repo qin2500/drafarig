@@ -51,3 +51,10 @@
 - https://www.smogon.com/forums/threads/champions-regulation-m-b-vgc-draft-kickoff-signups.3784182/ — Champions VGC draft event rules (90 pts/8 mons, Megas included in price, no Mega limit on roster).
 - https://medium.com/@evansmoakvgc/vgc20-team-report-we-are-the-undefeated-champions-of-a-community-draft-league-469e234649f1 (search summary) — VGC community draft example (15 players × 10 picks).
 - https://www.sportskeeda.com/pokemon/pokemon-vgc-fake-out-how-use-tips-counters (search summary) — Fake Out pressure.
+
+## Cores research (accessed 2026-10-03; see cores.md §2, §8)
+- https://github.com/smogon/pokemon-showdown — `data/moves.ts` (psychicterrain, taunt, imprison, perishsong, electroshot, brickbreak, ragepowder, allyswitch; screens doubles multiplier 2732/4096 at auroraveil L859, lightscreen L10337, reflect L14864 as of 2026-10-03 master), `data/abilities.ts` (armortail, prankster, goodasgold, magicbounce, oblivious, shadowtag), `sim/battle-queue.ts` (megaEvo order 104), `sim/battle-actions.ts` (Prankster vs Dark), `data/mods/champions/{moves,abilities,conditions}.ts` (Fake Out, Run Away, status changes). VERIFIED mechanics.
+- https://pokemonchampionsdiscord.com/pokemon-guides/pokemon-champions-trick-room-guide-how-trick-room-works-team-roles-proven-vgc-examples/ — TR counters (stop/stall/reverse/punish), setter protection (updated 2026-08-31). CREATOR CLAIM.
+- League sheet (public Drafts + Board tabs via lib/sheet.mjs), snapshot saved as raw/league-snapshot-2026-10-03.json (14:07 UTC).
+- YouTube (descriptions/chapters only; caption files returned empty bodies, suspected cause a required player token, not established; transcripts NOT retrieved): https://www.youtube.com/watch?v=dqxQcxr4OoA, https://www.youtube.com/watch?v=X7SDc5RhoKw, https://www.youtube.com/watch?v=QyJTiXTz-_o, https://www.youtube.com/watch?v=IVFDA8HtjaA, https://www.youtube.com/watch?v=XsP91ZaPn1k. CREATOR CLAIMS only.
+- https://metavgc.com/guides/vgc-speed-control-tailwind-vs-trick-room — returned HTTP 500 (not used).
