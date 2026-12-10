@@ -219,9 +219,9 @@
   "teams": [
    {
     "id": "o01",
-    "label": "Usual six: Charizard, Sinistcha, Kangaskhan, Conkeldurr, Politoed, Archaludon",
+    "label": "Taro six as played: Mega Kangaskhan",
     "weight": 1,
-    "why": "Usual six",
+    "why": "Anthony 2026-12-10 (base = mock-taro-playoff.md our six)",
     "sets": [
      "char",
      "sini",
@@ -230,13 +230,13 @@
      "poli",
      "arch"
     ],
-    "team": "Charizard @ Charizardite Y\nAbility: Blaze\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Weather Ball\n- Solar Beam\n- Protect\n\nSinistcha @ Sitrus Berry\nAbility: Hospitality\nLevel: 50\nEVs: 32 HP / 14 Def / 20 SpD\nBold Nature\n- Matcha Gotcha\n- Rage Powder\n- Trick Room\n- Life Dew\n\nKangaskhan @ Kangaskhanite\nAbility: Scrappy\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Fake Out\n- Double-Edge\n- Sucker Punch\n- Protect\n\nConkeldurr @ Life Orb\nAbility: Iron Fist\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nBrave Nature\n- Drain Punch\n- Mach Punch\n- Ice Punch\n- Protect\n\nPolitoed @ Mystic Water\nAbility: Drizzle\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nQuiet Nature\n- Weather Ball\n- Protect\n- Perish Song\n- Encore\n\nArchaludon @ Leftovers\nAbility: Stamina\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Electro Shot\n- Dragon Pulse\n- Flash Cannon\n- Protect\n"
+    "team": "Charizard @ Charizardite Y\nAbility: Blaze\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Weather Ball\n- Solar Beam\n- Protect\n\nSinistcha @ Occa Berry\nAbility: Hospitality\nLevel: 50\nEVs: 32 HP / 14 Def / 20 SpD\nBold Nature\n- Trick Room\n- Rage Powder\n- Matcha Gotcha\n- Protect\n\nKangaskhan @ Kangaskhanite\nAbility: Inner Focus\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nBrave Nature\n- Fake Out\n- Double-Edge\n- Sucker Punch\n- Protect\n\nPolitoed @ Sitrus Berry\nAbility: Drizzle\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Weather Ball\n- Ice Beam\n- Haze\n- Protect\n\nConkeldurr @ Life Orb\nAbility: Guts\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nBrave Nature\n- Drain Punch\n- Mach Punch\n- Ice Punch\n- Protect\n\nArchaludon @ Leftovers\nAbility: Stamina\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Electro Shot\n- Flash Cannon\n- Draco Meteor\n- Protect"
    },
    {
     "id": "o02",
-    "label": "Anthony's DingDing six: Mega Zard Y, Scrappy Last Resort Kangaskhan (no Mega)",
+    "label": "o01 + Kangaskhan Scrappy Fake Out/Last Resort @ Silk Scarf (no Mega; Charizard Y is the Mega)",
     "weight": 1,
-    "why": "Anthony 2026-12-10",
+    "why": "Anthony 2026-12-10 (base = mock-taro-playoff.md our six)",
     "sets": [
      "char",
      "sini",
@@ -245,7 +245,52 @@
      "poli",
      "arch"
     ],
-    "team": "Charizard @ Charizardite Y\nAbility: Blaze\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Weather Ball\n- Solar Beam\n- Protect\n\nSinistcha @ Sitrus Berry\nAbility: Hospitality\nLevel: 50\nEVs: 32 HP / 14 Def / 20 SpD\nBold Nature\n- Matcha Gotcha\n- Rage Powder\n- Trick Room\n- Life Dew\n\nKangaskhan @ Silk Scarf\nAbility: Scrappy\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Spe\nAdamant Nature\n- Fake Out\n- Last Resort\n\nConkeldurr @ Life Orb\nAbility: Iron Fist\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nBrave Nature\n- Drain Punch\n- Mach Punch\n- Ice Punch\n- Protect\n\nPolitoed @ Mystic Water\nAbility: Drizzle\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nQuiet Nature\n- Weather Ball\n- Protect\n- Perish Song\n- Encore\n\nArchaludon @ Leftovers\nAbility: Stamina\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Electro Shot\n- Dragon Pulse\n- Flash Cannon\n- Protect"
+    "team": "Charizard @ Charizardite Y\nAbility: Blaze\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Weather Ball\n- Solar Beam\n- Protect\n\nSinistcha @ Occa Berry\nAbility: Hospitality\nLevel: 50\nEVs: 32 HP / 14 Def / 20 SpD\nBold Nature\n- Trick Room\n- Rage Powder\n- Matcha Gotcha\n- Protect\n\nKangaskhan @ Silk Scarf\nAbility: Scrappy\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Spe\nAdamant Nature\n- Fake Out\n- Last Resort\n\nPolitoed @ Sitrus Berry\nAbility: Drizzle\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Weather Ball\n- Ice Beam\n- Haze\n- Protect\n\nConkeldurr @ Life Orb\nAbility: Guts\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nBrave Nature\n- Drain Punch\n- Mach Punch\n- Ice Punch\n- Protect\n\nArchaludon @ Leftovers\nAbility: Stamina\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Electro Shot\n- Flash Cannon\n- Draco Meteor\n- Protect"
+   },
+   {
+    "id": "o03",
+    "label": "o02 + Archaludon Thunder Wave instead of Electro Shot",
+    "weight": 1,
+    "why": "Anthony 2026-12-10 (base = mock-taro-playoff.md our six)",
+    "sets": [
+     "char",
+     "sini",
+     "kanga",
+     "conk",
+     "poli",
+     "arch"
+    ],
+    "team": "Charizard @ Charizardite Y\nAbility: Blaze\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Weather Ball\n- Solar Beam\n- Protect\n\nSinistcha @ Occa Berry\nAbility: Hospitality\nLevel: 50\nEVs: 32 HP / 14 Def / 20 SpD\nBold Nature\n- Trick Room\n- Rage Powder\n- Matcha Gotcha\n- Protect\n\nKangaskhan @ Silk Scarf\nAbility: Scrappy\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Spe\nAdamant Nature\n- Fake Out\n- Last Resort\n\nPolitoed @ Sitrus Berry\nAbility: Drizzle\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Weather Ball\n- Ice Beam\n- Haze\n- Protect\n\nConkeldurr @ Life Orb\nAbility: Guts\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nBrave Nature\n- Drain Punch\n- Mach Punch\n- Ice Punch\n- Protect\n\nArchaludon @ Leftovers\nAbility: Stamina\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Thunder Wave\n- Flash Cannon\n- Draco Meteor\n- Protect"
+   },
+   {
+    "id": "o04",
+    "label": "o02 + Archaludon Thunderbolt instead of Electro Shot",
+    "weight": 1,
+    "why": "Anthony 2026-12-10 (base = mock-taro-playoff.md our six)",
+    "sets": [
+     "char",
+     "sini",
+     "kanga",
+     "conk",
+     "poli",
+     "arch"
+    ],
+    "team": "Charizard @ Charizardite Y\nAbility: Blaze\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Weather Ball\n- Solar Beam\n- Protect\n\nSinistcha @ Occa Berry\nAbility: Hospitality\nLevel: 50\nEVs: 32 HP / 14 Def / 20 SpD\nBold Nature\n- Trick Room\n- Rage Powder\n- Matcha Gotcha\n- Protect\n\nKangaskhan @ Silk Scarf\nAbility: Scrappy\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Spe\nAdamant Nature\n- Fake Out\n- Last Resort\n\nPolitoed @ Sitrus Berry\nAbility: Drizzle\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Weather Ball\n- Ice Beam\n- Haze\n- Protect\n\nConkeldurr @ Life Orb\nAbility: Guts\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nBrave Nature\n- Drain Punch\n- Mach Punch\n- Ice Punch\n- Protect\n\nArchaludon @ Leftovers\nAbility: Stamina\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Thunderbolt\n- Flash Cannon\n- Draco Meteor\n- Protect"
+   },
+   {
+    "id": "o05",
+    "label": "o04 + Archaludon Dragon Pulse instead of Draco Meteor (no -2 SpA)",
+    "weight": 1,
+    "why": "Anthony 2026-12-10 (base = mock-taro-playoff.md our six)",
+    "sets": [
+     "char",
+     "sini",
+     "kanga",
+     "conk",
+     "poli",
+     "arch"
+    ],
+    "team": "Charizard @ Charizardite Y\nAbility: Blaze\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Weather Ball\n- Solar Beam\n- Protect\n\nSinistcha @ Occa Berry\nAbility: Hospitality\nLevel: 50\nEVs: 32 HP / 14 Def / 20 SpD\nBold Nature\n- Trick Room\n- Rage Powder\n- Matcha Gotcha\n- Protect\n\nKangaskhan @ Silk Scarf\nAbility: Scrappy\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Spe\nAdamant Nature\n- Fake Out\n- Last Resort\n\nPolitoed @ Sitrus Berry\nAbility: Drizzle\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Weather Ball\n- Ice Beam\n- Haze\n- Protect\n\nConkeldurr @ Life Orb\nAbility: Guts\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nBrave Nature\n- Drain Punch\n- Mach Punch\n- Ice Punch\n- Protect\n\nArchaludon @ Leftovers\nAbility: Stamina\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Thunderbolt\n- Flash Cannon\n- Dragon Pulse\n- Protect"
    }
   ]
  }
