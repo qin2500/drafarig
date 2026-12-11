@@ -40,6 +40,17 @@ test('the ZhuZi mock in the app: Play ZhuZi vs Calvin, teams B and C as variants
   }
 });
 
+test('Mocks home: a curated mock whose opponent is not on the sheet schedule (playoff Ning vs Calvin) gets its own tile and opens', async (t) => {
+  const app = await mocks(t, 'prep/mocks');
+  const h = T(app);
+  assert.match(h, /W\d+Ning ?Curated ✓/, 'Ning tile after the scheduled weeks');
+  const tile = btns(app, 'mk-week').find((b) => b.friend === 'Calvin' && /Ning/.test(app.html()));
+  const ningWeek = [...app.html().matchAll(/data-pa="mk-week" data-friend="Calvin" data-week="(\d+)"[^>]*>.*?<span class="wkname">([^<]+)/g)].find((m) => m[2].trim().startsWith('Ning'))?.[1];
+  assert.ok(tile && ningWeek, 'a clickable Ning tile');
+  await app.click({ pa: 'mk-week', friend: 'Calvin', week: ningWeek });
+  assert.match(T(app), /Open as Ning ›/);
+});
+
 test('the curated Jacky mock validates cleanly; a broken entry is dropped and reported; matched by names', () => {
   const { mock, problems } = validateMock(jacky, mech);
   assert.deepEqual(problems, []);

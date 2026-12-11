@@ -135,7 +135,15 @@ function home(P) {
   const named = (n) => coaches.find((c) => c.name === n);
   const friend = named(u.friend ?? P.docs.meta.prefs?.mockFriend) ?? MOCKS.map((m) => named(m.vs)).find(Boolean) ?? recent.map((w) => named(w.coach)).find(Boolean) ?? coaches[0];
   const w = P.weeks(friend.name);
-  const rows = w.state === 'ok' ? w.rows : [];
+  const sched = w.state === 'ok' ? w.rows : [];
+  // curated mocks for this friend whose opponent isn't on the sheet's schedule (playoffs aren't on the Paring tab):
+  // one extra tile each, after the scheduled weeks, under the sheet's spelling of the coach's name
+  const id = (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const last = sched.reduce((n, x) => Math.max(n, x.week ?? 0), 0);
+  const extra = MOCKS.filter((m) => id(m.vs) === id(friend.name)).map((m) => coaches.find((c) => id(c.name) === id(m.coach)))
+    .filter((c, i, a) => c && a.indexOf(c) === i && !sched.some((x) => id(x.opponent) === id(c.name)))
+    .map((c, i) => ({ week: last + 1 + i, opponent: c.name, extra: true }));
+  const rows = [...sched, ...extra];
   const tile = (x) => {
     if (x.bye) return `<li><span class="wktile bye"><span class="wkchip">W${x.week}</span><span class="wkname">${esc(M.bye)}</span></span></li>`;
     const opp = x.opponent;
