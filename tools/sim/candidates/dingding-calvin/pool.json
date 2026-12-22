@@ -1,0 +1,257 @@
+{
+ "version": 1,
+ "written": "2026-12-22T21:30:51.940Z",
+ "format": "gen9championsvgc2026regmc",
+ "level": 50,
+ "notes": "DingDing (ours, Anthony pilots) vs Calvin (opponent) playoff mock. League: M-D mechanics, M-D-new items banned (regmc). Calvin believes DingDing sets come from our earlier DingDing guesses dd11/dd01/dd12/dd03 (closed sheets).",
+ "opponent": {
+  "coach": "Calvin",
+  "seat": 8,
+  "personas": {},
+  "teams": [
+   {
+    "id": "c01",
+    "label": "Ning-mock six: Mega Staraptor Tailwind, screens, Volcarona, Basculegion-F, Weavile, Tsareena",
+    "weight": 0.22,
+    "why": "Ning-mock six: Mega Staraptor Tailwind, screens, Volcarona, Basculegion-F, Weavile, Tsareena",
+    "sets": [
+     "rapM",
+     "grimm",
+     "volc",
+     "basc",
+     "weav",
+     "tsa"
+    ],
+    "team": "Staraptor @ Staraptite  \nAbility: Intimidate  \nLevel: 50  \nEVs: 2 HP / 32 Atk / 32 Spe  \nJolly Nature  \n- Close Combat  \n- Brave Bird  \n- Tailwind  \n- Protect\n\nGrimmsnarl (M) @ Light Clay  \nAbility: Prankster  \nLevel: 50  \nEVs: 32 HP / 19 Def / 15 SpD  \nCareful Nature  \n- Light Screen  \n- Reflect  \n- Parting Shot  \n- Spirit Break\n\nVolcarona @ Grassy Seed  \nAbility: Flame Body  \nLevel: 50  \nEVs: 32 HP / 32 Def / 2 SpD  \nBold Nature  \n- Protect  \n- Rage Powder  \n- Struggle Bug  \n- Quiver Dance\n\nBasculegion (Basculegion-F) (F) @ Life Orb  \nAbility: Swift Swim  \nLevel: 50  \nEVs: 1 Def / 32 SpA / 1 SpD / 32 Spe  \nModest Nature  \n- Shadow Ball  \n- Muddy Water  \n- Ice Beam  \n- Protect\n\nWeavile @ Focus Sash\nAbility: Pressure\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Fake Out\n- Knock Off\n- Triple Axel\n- Low Kick\n\nTsareena (F) @ Wide Lens  \nAbility: Queenly Majesty  \nLevel: 50  \nEVs: 2 HP / 32 Atk / 32 Spe  \nJolly Nature  \n- Triple Axel  \n- Power Whip  \n- Protect  \n- Low Kick\n"
+   },
+   {
+    "id": "c02",
+    "label": "Week 1 core with Weavile + Sheer Force Tauros",
+    "weight": 0.15,
+    "why": "Week 1 core with Weavile + Sheer Force Tauros",
+    "sets": [
+     "rapM",
+     "grimm",
+     "volc",
+     "basc",
+     "weav",
+     "taurosSit"
+    ],
+    "team": "Staraptor @ Staraptite  \nAbility: Intimidate  \nLevel: 50  \nEVs: 2 HP / 32 Atk / 32 Spe  \nJolly Nature  \n- Close Combat  \n- Brave Bird  \n- Tailwind  \n- Protect\n\nGrimmsnarl (M) @ Light Clay  \nAbility: Prankster  \nLevel: 50  \nEVs: 32 HP / 19 Def / 15 SpD  \nCareful Nature  \n- Light Screen  \n- Reflect  \n- Parting Shot  \n- Spirit Break\n\nVolcarona @ Grassy Seed  \nAbility: Flame Body  \nLevel: 50  \nEVs: 32 HP / 32 Def / 2 SpD  \nBold Nature  \n- Protect  \n- Rage Powder  \n- Struggle Bug  \n- Quiver Dance\n\nBasculegion (Basculegion-F) (F) @ Life Orb  \nAbility: Swift Swim  \nLevel: 50  \nEVs: 1 Def / 32 SpA / 1 SpD / 32 Spe  \nModest Nature  \n- Shadow Ball  \n- Muddy Water  \n- Ice Beam  \n- Protect\n\nWeavile @ Focus Sash\nAbility: Pressure\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Fake Out\n- Knock Off\n- Triple Axel\n- Low Kick\n\nTauros (M) @ Sitrus Berry  \nAbility: Sheer Force  \nLevel: 50  \nEVs: 2 HP / 32 Atk / 32 Spe  \nAdamant Nature  \n- Rock Slide  \n- Body Slam  \n- Close Combat  \n- Protect\n"
+   },
+   {
+    "id": "c03",
+    "label": "Empoleon (vs Mega Glimmora / Kingambit) + Tauros",
+    "weight": 0.12,
+    "why": "Empoleon (vs Mega Glimmora / Kingambit) + Tauros",
+    "sets": [
+     "rapM",
+     "grimm",
+     "volc",
+     "emp",
+     "weav",
+     "taurosLO"
+    ],
+    "team": "Staraptor @ Staraptite  \nAbility: Intimidate  \nLevel: 50  \nEVs: 2 HP / 32 Atk / 32 Spe  \nJolly Nature  \n- Close Combat  \n- Brave Bird  \n- Tailwind  \n- Protect\n\nGrimmsnarl (M) @ Light Clay  \nAbility: Prankster  \nLevel: 50  \nEVs: 32 HP / 19 Def / 15 SpD  \nCareful Nature  \n- Light Screen  \n- Reflect  \n- Parting Shot  \n- Spirit Break\n\nVolcarona @ Grassy Seed  \nAbility: Flame Body  \nLevel: 50  \nEVs: 32 HP / 32 Def / 2 SpD  \nBold Nature  \n- Protect  \n- Rage Powder  \n- Struggle Bug  \n- Quiver Dance\n\nEmpoleon @ Leftovers  \nAbility: Competitive  \nLevel: 50  \nEVs: 32 HP / 32 SpA / 2 SpD  \nModest Nature  \n- Protect  \n- Flash Cannon  \n- Hydro Pump  \n- Ice Beam\n\nWeavile @ Focus Sash\nAbility: Pressure\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Fake Out\n- Knock Off\n- Triple Axel\n- Low Kick\n\nTauros (M) @ Life Orb  \nAbility: Sheer Force  \nLevel: 50  \nEVs: 2 HP / 32 Atk / 32 Spe  \nAdamant Nature  \n- Rock Slide  \n- Body Slam  \n- Close Combat  \n- Protect\n"
+   },
+   {
+    "id": "c04",
+    "label": "Jolteon + Tsareena (his cal-4)",
+    "weight": 0.12,
+    "why": "Jolteon + Tsareena (his cal-4)",
+    "sets": [
+     "rapM",
+     "grimm",
+     "volc",
+     "basc",
+     "jolt",
+     "tsa"
+    ],
+    "team": "Staraptor @ Staraptite  \nAbility: Intimidate  \nLevel: 50  \nEVs: 2 HP / 32 Atk / 32 Spe  \nJolly Nature  \n- Close Combat  \n- Brave Bird  \n- Tailwind  \n- Protect\n\nGrimmsnarl (M) @ Light Clay  \nAbility: Prankster  \nLevel: 50  \nEVs: 32 HP / 19 Def / 15 SpD  \nCareful Nature  \n- Light Screen  \n- Reflect  \n- Parting Shot  \n- Spirit Break\n\nVolcarona @ Grassy Seed  \nAbility: Flame Body  \nLevel: 50  \nEVs: 32 HP / 32 Def / 2 SpD  \nBold Nature  \n- Protect  \n- Rage Powder  \n- Struggle Bug  \n- Quiver Dance\n\nBasculegion (Basculegion-F) (F) @ Life Orb  \nAbility: Swift Swim  \nLevel: 50  \nEVs: 1 Def / 32 SpA / 1 SpD / 32 Spe  \nModest Nature  \n- Shadow Ball  \n- Muddy Water  \n- Ice Beam  \n- Protect\n\nJolteon @ Focus Sash  \nAbility: Volt Absorb  \nLevel: 50  \nEVs: 2 HP / 32 SpA / 32 Spe  \nTimid Nature  \n- Protect  \n- Thunderbolt  \n- Volt Switch  \n- Electroweb\n\nTsareena (F) @ Wide Lens  \nAbility: Queenly Majesty  \nLevel: 50  \nEVs: 2 HP / 32 Atk / 32 Spe  \nJolly Nature  \n- Triple Axel  \n- Power Whip  \n- Protect  \n- Low Kick\n"
+   },
+   {
+    "id": "c05",
+    "label": "No Volcarona: Empoleon, Jolteon, Weavile, Tauros (his cal-6 shape)",
+    "weight": 0.1,
+    "why": "No Volcarona: Empoleon, Jolteon, Weavile, Tauros (his cal-6 shape)",
+    "sets": [
+     "rapM",
+     "grimm",
+     "emp",
+     "jolt",
+     "weavBG",
+     "taurosLO"
+    ],
+    "team": "Staraptor @ Staraptite  \nAbility: Intimidate  \nLevel: 50  \nEVs: 2 HP / 32 Atk / 32 Spe  \nJolly Nature  \n- Close Combat  \n- Brave Bird  \n- Tailwind  \n- Protect\n\nGrimmsnarl (M) @ Light Clay  \nAbility: Prankster  \nLevel: 50  \nEVs: 32 HP / 19 Def / 15 SpD  \nCareful Nature  \n- Light Screen  \n- Reflect  \n- Parting Shot  \n- Spirit Break\n\nEmpoleon @ Leftovers  \nAbility: Competitive  \nLevel: 50  \nEVs: 32 HP / 32 SpA / 2 SpD  \nModest Nature  \n- Protect  \n- Flash Cannon  \n- Hydro Pump  \n- Ice Beam\n\nJolteon @ Focus Sash  \nAbility: Volt Absorb  \nLevel: 50  \nEVs: 2 HP / 32 SpA / 32 Spe  \nTimid Nature  \n- Protect  \n- Thunderbolt  \n- Volt Switch  \n- Electroweb\n\nWeavile @ Black Glasses\nAbility: Pressure\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Fake Out\n- Knock Off\n- Triple Axel\n- Low Kick\n\nTauros (M) @ Life Orb  \nAbility: Sheer Force  \nLevel: 50  \nEVs: 2 HP / 32 Atk / 32 Spe  \nAdamant Nature  \n- Rock Slide  \n- Body Slam  \n- Close Combat  \n- Protect\n"
+   },
+   {
+    "id": "c06",
+    "label": "Scarf Staraptor (no Mega) with offensive Quiver Dance Volcarona",
+    "weight": 0.08,
+    "why": "Scarf Staraptor (no Mega) with offensive Quiver Dance Volcarona",
+    "sets": [
+     "rapS",
+     "grimm",
+     "volcOff",
+     "basc",
+     "weav",
+     "tsa"
+    ],
+    "team": "Staraptor @ Choice Scarf  \nAbility: Intimidate  \nLevel: 50  \nEVs: 32 HP / 4 Atk / 30 Spe  \nAdamant Nature  \n- Final Gambit  \n- Close Combat  \n- U-turn  \n- Dual Wingbeat\n\nGrimmsnarl (M) @ Light Clay  \nAbility: Prankster  \nLevel: 50  \nEVs: 32 HP / 19 Def / 15 SpD  \nCareful Nature  \n- Light Screen  \n- Reflect  \n- Parting Shot  \n- Spirit Break\n\nVolcarona @ Grassy Seed\nAbility: Flame Body\nLevel: 50\nEVs: 21 HP / 15 Def / 5 SpA / 1 SpD / 24 Spe\nModest Nature\n- Overheat\n- Heat Wave\n- Protect\n- Quiver Dance\n\nBasculegion (Basculegion-F) (F) @ Life Orb  \nAbility: Swift Swim  \nLevel: 50  \nEVs: 1 Def / 32 SpA / 1 SpD / 32 Spe  \nModest Nature  \n- Shadow Ball  \n- Muddy Water  \n- Ice Beam  \n- Protect\n\nWeavile @ Focus Sash\nAbility: Pressure\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Fake Out\n- Knock Off\n- Triple Axel\n- Low Kick\n\nTsareena (F) @ Wide Lens  \nAbility: Queenly Majesty  \nLevel: 50  \nEVs: 2 HP / 32 Atk / 32 Spe  \nJolly Nature  \n- Triple Axel  \n- Power Whip  \n- Protect  \n- Low Kick\n"
+   },
+   {
+    "id": "c07",
+    "label": "Anti-DingDing: Taunt Grimmsnarl, offensive Volcarona, Empoleon, Tsareena blocks priority",
+    "weight": 0.13,
+    "why": "Anti-DingDing: Taunt Grimmsnarl, offensive Volcarona, Empoleon, Tsareena blocks priority",
+    "sets": [
+     "rapM",
+     "grimmTaunt",
+     "volcOff",
+     "emp",
+     "tsa",
+     "weav"
+    ],
+    "team": "Staraptor @ Staraptite  \nAbility: Intimidate  \nLevel: 50  \nEVs: 2 HP / 32 Atk / 32 Spe  \nJolly Nature  \n- Close Combat  \n- Brave Bird  \n- Tailwind  \n- Protect\n\nGrimmsnarl @ Light Clay\nAbility: Prankster\nLevel: 50\nEVs: 32 HP / 19 Def / 15 SpD\nCareful Nature\n- Spirit Break\n- Taunt\n- Light Screen\n- Reflect\n\nVolcarona @ Grassy Seed\nAbility: Flame Body\nLevel: 50\nEVs: 21 HP / 15 Def / 5 SpA / 1 SpD / 24 Spe\nModest Nature\n- Overheat\n- Heat Wave\n- Protect\n- Quiver Dance\n\nEmpoleon @ Leftovers  \nAbility: Competitive  \nLevel: 50  \nEVs: 32 HP / 32 SpA / 2 SpD  \nModest Nature  \n- Protect  \n- Flash Cannon  \n- Hydro Pump  \n- Ice Beam\n\nTsareena (F) @ Wide Lens  \nAbility: Queenly Majesty  \nLevel: 50  \nEVs: 2 HP / 32 Atk / 32 Spe  \nJolly Nature  \n- Triple Axel  \n- Power Whip  \n- Protect  \n- Low Kick\n\nWeavile @ Focus Sash\nAbility: Pressure\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Fake Out\n- Knock Off\n- Triple Axel\n- Low Kick\n"
+   },
+   {
+    "id": "c08",
+    "label": "Alcremie instead of Weavile",
+    "weight": 0.08,
+    "why": "Alcremie instead of Weavile",
+    "sets": [
+     "rapM",
+     "grimm",
+     "alc",
+     "volc",
+     "basc",
+     "tsa"
+    ],
+    "team": "Staraptor @ Staraptite  \nAbility: Intimidate  \nLevel: 50  \nEVs: 2 HP / 32 Atk / 32 Spe  \nJolly Nature  \n- Close Combat  \n- Brave Bird  \n- Tailwind  \n- Protect\n\nGrimmsnarl (M) @ Light Clay  \nAbility: Prankster  \nLevel: 50  \nEVs: 32 HP / 19 Def / 15 SpD  \nCareful Nature  \n- Light Screen  \n- Reflect  \n- Parting Shot  \n- Spirit Break\n\nAlcremie @ Leftovers\nAbility: Sweet Veil\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nBold Nature\n- Dazzling Gleam\n- Mystical Fire\n- Decorate\n- Protect\n\nVolcarona @ Grassy Seed  \nAbility: Flame Body  \nLevel: 50  \nEVs: 32 HP / 32 Def / 2 SpD  \nBold Nature  \n- Protect  \n- Rage Powder  \n- Struggle Bug  \n- Quiver Dance\n\nBasculegion (Basculegion-F) (F) @ Life Orb  \nAbility: Swift Swim  \nLevel: 50  \nEVs: 1 Def / 32 SpA / 1 SpD / 32 Spe  \nModest Nature  \n- Shadow Ball  \n- Muddy Water  \n- Ice Beam  \n- Protect\n\nTsareena (F) @ Wide Lens  \nAbility: Queenly Majesty  \nLevel: 50  \nEVs: 2 HP / 32 Atk / 32 Spe  \nJolly Nature  \n- Triple Axel  \n- Power Whip  \n- Protect  \n- Low Kick\n"
+   }
+  ]
+ },
+ "ours": {
+  "coach": "DingDing",
+  "seat": 9,
+  "beliefRef": "dd11,dd01,dd12,dd03",
+  "teams": [
+   {
+    "id": "A",
+    "label": "Trick Room + Mega Glimmora (Malamar/Audino setters)",
+    "weight": 0.25,
+    "why": "Trick Room + Mega Glimmora (Malamar/Audino setters)",
+    "sets": [],
+    "team": "Malamar @ Roseli Berry\nAbility: Contrary\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nBrave Nature\n- Trick Room\n- Knock Off\n- Superpower\n- Protect\n\nGlimmora @ Glimmoranite\nAbility: Toxic Debris\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nQuiet Nature\n- Sludge Bomb\n- Power Gem\n- Earth Power\n- Protect\n\nAudino @ Mental Herb\nAbility: Healer\nLevel: 50\nEVs: 32 HP / 9 Def / 25 SpD\nSassy Nature\n- Trick Room\n- Heal Pulse\n- Helping Hand\n- Protect\n\nKingambit @ Chople Berry\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nBrave Nature\n- Kowtow Cleave\n- Iron Head\n- Brick Break\n- Protect\n\nVanilluxe @ Never-Melt Ice\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nQuiet Nature\n- Blizzard\n- Freeze-Dry\n- Aurora Veil\n- Protect\n\nBasculegion @ Life Orb\nAbility: Adaptability\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nBrave Nature\n- Wave Crash\n- Last Respects\n- Psychic Fangs\n- Protect\n"
+   },
+   {
+    "id": "B",
+    "label": "Tailwind + Mega Glimmora + snow (Audino TR backup)",
+    "weight": 0.25,
+    "why": "Tailwind + Mega Glimmora + snow (Audino TR backup)",
+    "sets": [],
+    "team": "Whimsicott @ Focus Sash\nAbility: Prankster\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Tailwind\n- Moonblast\n- Encore\n- Protect\n\nGlimmora @ Glimmoranite\nAbility: Toxic Debris\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 Spe\nModest Nature\n- Sludge Bomb\n- Power Gem\n- Earth Power\n- Protect\n\nVanilluxe @ Never-Melt Ice\nAbility: Snow Warning\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Blizzard\n- Freeze-Dry\n- Aurora Veil\n- Protect\n\nKingambit @ Chople Berry\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Kowtow Cleave\n- Iron Head\n- Brick Break\n- Protect\n\nBasculegion @ Mystic Water\nAbility: Adaptability\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Wave Crash\n- Last Respects\n- Psychic Fangs\n- Protect\n\nAudino @ Mental Herb\nAbility: Healer\nLevel: 50\nEVs: 32 HP / 9 Def / 25 SpD\nSassy Nature\n- Trick Room\n- Heal Pulse\n- Helping Hand\n- Protect\n"
+   },
+   {
+    "id": "C",
+    "label": "Mega Audino Trick Room",
+    "weight": 0.25,
+    "why": "Mega Audino Trick Room",
+    "sets": [],
+    "team": "Audino @ Audinite\nAbility: Healer\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nRelaxed Nature\n- Trick Room\n- Heal Pulse\n- Helping Hand\n- Protect\n\nMalamar @ Roseli Berry\nAbility: Contrary\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nBrave Nature\n- Trick Room\n- Knock Off\n- Superpower\n- Psych Up\n\nGlimmora @ Life Orb\nAbility: Toxic Debris\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nQuiet Nature\n- Sludge Bomb\n- Power Gem\n- Earth Power\n- Protect\n\nKingambit @ Chople Berry\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nBrave Nature\n- Kowtow Cleave\n- Iron Head\n- Brick Break\n- Protect\n\nBasculegion @ Mystic Water\nAbility: Adaptability\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nBrave Nature\n- Wave Crash\n- Last Respects\n- Psychic Fangs\n- Protect\n\nAvalugg @ Sitrus Berry\nAbility: Sturdy\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nRelaxed Nature\n- Body Press\n- Wide Guard\n- Recover\n- Protect\n"
+   },
+   {
+    "id": "D",
+    "label": "Tailwind + Mega Malamar",
+    "weight": 0.25,
+    "why": "Tailwind + Mega Malamar",
+    "sets": [],
+    "team": "Whimsicott @ Focus Sash\nAbility: Prankster\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Tailwind\n- Moonblast\n- Encore\n- Protect\n\nMalamar @ Malamarite\nAbility: Contrary\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Superpower\n- Knock Off\n- Rock Slide\n- Protect\n\nKingambit @ Chople Berry\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Kowtow Cleave\n- Sucker Punch\n- Iron Head\n- Protect\n\nBasculegion @ Mystic Water\nAbility: Adaptability\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Wave Crash\n- Last Respects\n- Psychic Fangs\n- Protect\n\nGlimmora @ Life Orb\nAbility: Toxic Debris\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Sludge Bomb\n- Power Gem\n- Earth Power\n- Protect\n\nZoroark-Hisui @ Choice Scarf\nAbility: Illusion\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Shadow Ball\n- Focus Blast\n- Hyper Voice\n- Icy Wind\n"
+   },
+   {
+    "id": "A2",
+    "label": "A with SpD Mega Glimmora; bring Malamar+Glimmora / Kingambit+Basculegion",
+    "weight": 0.25,
+    "why": "A with SpD Mega Glimmora; bring Malamar+Glimmora / Kingambit+Basculegion",
+    "sets": [],
+    "team": "Malamar @ Roseli Berry\nAbility: Contrary\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nBrave Nature\n- Trick Room\n- Knock Off\n- Superpower\n- Protect\n\nGlimmora @ Glimmoranite\nAbility: Toxic Debris\nLevel: 50\nEVs: 32 HP / 14 SpA / 20 SpD\nQuiet Nature\n- Sludge Bomb\n- Power Gem\n- Earth Power\n- Protect\n\nKingambit @ Chople Berry\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nBrave Nature\n- Kowtow Cleave\n- Iron Head\n- Brick Break\n- Protect\n\nBasculegion @ Life Orb\nAbility: Adaptability\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nBrave Nature\n- Wave Crash\n- Last Respects\n- Psychic Fangs\n- Protect\n\nAudino @ Mental Herb\nAbility: Healer\nLevel: 50\nEVs: 32 HP / 9 Def / 25 SpD\nSassy Nature\n- Trick Room\n- Heal Pulse\n- Helping Hand\n- Protect\n\nVanilluxe @ Never-Melt Ice\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nQuiet Nature\n- Blizzard\n- Freeze-Dry\n- Aurora Veil\n- Protect\n"
+   },
+   {
+    "id": "B2",
+    "label": "Tailwind + Mega Glimmora, Ghosts (Zoroark-H, Basculegion) in the back",
+    "weight": 0.25,
+    "why": "Tailwind + Mega Glimmora, Ghosts (Zoroark-H, Basculegion) in the back",
+    "sets": [],
+    "team": "Whimsicott @ Focus Sash\nAbility: Prankster\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Tailwind\n- Moonblast\n- Encore\n- Protect\n\nGlimmora @ Glimmoranite\nAbility: Toxic Debris\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 Spe\nModest Nature\n- Sludge Bomb\n- Power Gem\n- Earth Power\n- Protect\n\nZoroark-Hisui @ Choice Scarf\nAbility: Illusion\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Shadow Ball\n- Focus Blast\n- Hyper Voice\n- Icy Wind\n\nBasculegion @ Mystic Water\nAbility: Adaptability\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Spe\nAdamant Nature\n- Wave Crash\n- Last Respects\n- Psychic Fangs\n- Protect\n\nKingambit @ Chople Berry\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Kowtow Cleave\n- Iron Head\n- Brick Break\n- Protect\n\nSamurott @ Sitrus Berry\nAbility: Torrent\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Hydro Pump\n- Ice Beam\n- Grass Knot\n- Protect\n"
+   },
+   {
+    "id": "C2",
+    "label": "Mega Audino TR, Audino+Kingambit lead",
+    "weight": 0.25,
+    "why": "Mega Audino TR, Audino+Kingambit lead",
+    "sets": [],
+    "team": "Audino @ Audinite\nAbility: Healer\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nRelaxed Nature\n- Trick Room\n- Heal Pulse\n- Helping Hand\n- Protect\n\nKingambit @ Chople Berry\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nBrave Nature\n- Kowtow Cleave\n- Iron Head\n- Brick Break\n- Protect\n\nGlimmora @ Life Orb\nAbility: Toxic Debris\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nQuiet Nature\n- Sludge Bomb\n- Power Gem\n- Earth Power\n- Protect\n\nBasculegion @ Mystic Water\nAbility: Adaptability\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nBrave Nature\n- Wave Crash\n- Last Respects\n- Psychic Fangs\n- Protect\n\nMalamar @ Roseli Berry\nAbility: Contrary\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nBrave Nature\n- Trick Room\n- Knock Off\n- Superpower\n- Psych Up\n\nAvalugg @ Sitrus Berry\nAbility: Sturdy\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nRelaxed Nature\n- Body Press\n- Wide Guard\n- Recover\n- Protect\n"
+   },
+   {
+    "id": "dd01",
+    "label": "Tailwind offense: Whimsicott + Basculegion + Kingambit",
+    "weight": 0,
+    "why": "His most natural six: Prankster Tailwind, Basculegion and Kingambit behind it, Zoroark-H/Glimmora/Samurott as the other damage",
+    "sets": [
+     "whim_tw",
+     "bas_swim",
+     "king_lo",
+     "zor_scarf",
+     "glim_rock",
+     "sam_hc"
+    ],
+    "team": "Whimsicott @ Focus Sash\nAbility: Prankster\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Tailwind\n- Moonblast\n- Encore\n- Protect\n\nBasculegion @ Mystic Water\nAbility: Swift Swim\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Wave Crash\n- Aqua Jet\n- Last Respects\n- Protect\n\nKingambit @ Life Orb\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Sucker Punch\n- Kowtow Cleave\n- Iron Head\n- Protect\n\nZoroark-Hisui @ Choice Scarf\nAbility: Illusion\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Icy Wind\n- Bitter Malice\n- Taunt\n\nGlimmora @ Sitrus Berry\nAbility: Toxic Debris\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Power Gem\n- Earth Power\n- Stealth Rock\n- Protect\n\nSamurott @ Expert Belt\nAbility: Torrent\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Hydro Cannon\n- Ice Beam\n- Vacuum Wave\n- Protect\n"
+   },
+   {
+    "id": "dd03",
+    "label": "Hybrid: Whimsicott Tailwind with Audino Trick Room backup",
+    "weight": 0,
+    "why": "The old 9-5 shape on the new roster: Tailwind first, Trick Room if Whimsicott is Taunted or Sashed; flips by turn",
+    "sets": [
+     "whim_taunt",
+     "aud_tr",
+     "king_chople",
+     "bas_lo",
+     "mal_rs",
+     "zor_ko"
+    ],
+    "team": "Whimsicott @ Focus Sash\nAbility: Prankster\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Tailwind\n- Moonblast\n- Taunt\n- Protect\n\nAudino @ Mental Herb\nAbility: Healer\nLevel: 50\nEVs: 32 HP / 9 Def / 25 SpD\nSassy Nature\n- Trick Room\n- Heal Pulse\n- Simple Beam\n- Protect\n\nKingambit @ Chople Berry\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Sucker Punch\n- Kowtow Cleave\n- Low Kick\n- Protect\n\nBasculegion @ Life Orb\nAbility: Adaptability\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Spe\nAdamant Nature\n- Wave Crash\n- Last Respects\n- Shadow Ball\n- Protect\n\nMalamar @ Sitrus Berry\nAbility: Contrary\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Rock Slide\n- Superpower\n- Knock Off\n- Protect\n\nZoroark-Hisui @ Leftovers\nAbility: Illusion\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Knock Off\n- Hyper Voice\n- Bitter Malice\n- Protect\n"
+   },
+   {
+    "id": "dd11",
+    "label": "Tailwind + Mega Malamar",
+    "weight": 0,
+    "why": "Mega Malamar (Contrary Superpower, Knock Off, Rock Slide) behind Whimsicott Tailwind: his biggest threat",
+    "sets": [
+     "whim_tw",
+     "mal_megaJ",
+     "king_lo",
+     "bas_swim",
+     "glim_rock",
+     "zor_scarf"
+    ],
+    "team": "Whimsicott @ Focus Sash\nAbility: Prankster\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Tailwind\n- Moonblast\n- Encore\n- Protect\n\nMalamar @ Malamarite\nAbility: Contrary\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Superpower\n- Knock Off\n- Rock Slide\n- Protect\n\nKingambit @ Life Orb\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Sucker Punch\n- Kowtow Cleave\n- Iron Head\n- Protect\n\nBasculegion @ Mystic Water\nAbility: Swift Swim\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Wave Crash\n- Aqua Jet\n- Last Respects\n- Protect\n\nGlimmora @ Sitrus Berry\nAbility: Toxic Debris\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Power Gem\n- Earth Power\n- Stealth Rock\n- Protect\n\nZoroark-Hisui @ Choice Scarf\nAbility: Illusion\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Icy Wind\n- Bitter Malice\n- Taunt\n"
+   },
+   {
+    "id": "dd12",
+    "label": "Trick Room + Mega Malamar",
+    "weight": 0,
+    "why": "Audino sets Trick Room for slow Mega Malamar (Superpower, Knock Off)",
+    "sets": [
+     "aud_tr",
+     "mal_mega",
+     "ava_tr",
+     "king_tr",
+     "glim_tr",
+     "whim_taunt"
+    ],
+    "team": "Audino @ Mental Herb\nAbility: Healer\nLevel: 50\nEVs: 32 HP / 9 Def / 25 SpD\nSassy Nature\n- Trick Room\n- Heal Pulse\n- Simple Beam\n- Protect\n\nMalamar @ Malamarite\nAbility: Contrary\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Spe\nBrave Nature\n- Superpower\n- Knock Off\n- Trick Room\n- Protect\n\nAvalugg @ Sitrus Berry\nAbility: Own Tempo\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nBrave Nature\n- Body Press\n- Avalanche\n- Rock Slide\n- Protect\n\nKingambit @ Shuca Berry\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nBrave Nature\n- Kowtow Cleave\n- Sucker Punch\n- Iron Head\n- Low Kick\n\nGlimmora @ Life Orb\nAbility: Toxic Debris\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nQuiet Nature\n- Power Gem\n- Stealth Rock\n- Earth Power\n- Protect\n\nWhimsicott @ Focus Sash\nAbility: Prankster\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Tailwind\n- Moonblast\n- Taunt\n- Protect\n"
+   }
+  ]
+ }
+}
